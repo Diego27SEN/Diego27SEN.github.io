@@ -52,3 +52,50 @@ Registro de cambios y decisiones del proyecto. Cada entrada indica qué se hizo,
 - El sitio no define correo electrónico porque el prompt no lo proporciona: el contacto usa GitHub y Upwork.
 - No se inventó una ubicación: el bloque de contacto solo indica «Trabajo remoto · Freelance».
 - Falta publicar/desplegar para validar en GitHub Pages (el repo ya se llama `Diego27SEN.github.io`).
+
+---
+
+## 2026-11-29 (2ª iteración) — Mejora visual, efectos y página de detalle
+
+Se releyó `agentes/promts/promt_para_portafolio.md` (ahora 23 líneas) y se aplicaron las mejoras nuevas.
+
+### Restructuración
+- `styles.css` → `css/index.css` y `script.js` → `js/index.js`. Se eliminaron los duplicados de la raíz y se actualizaron las rutas en `index.html`.
+- Tema cambiado de acento lima a **azul elegante** (`--accent: #5b8cff`, secundario `#38bdf8`) en todo el sitio y en el favicon.
+
+### Tarjetas de proyectos con imagen/video
+- Cada tarjeta ahora muestra su captura real (`image/*.png`) en **16:9** con `object-fit: cover`, zoom suave al hover y **fallback** (monograma con el número) si la imagen no existe.
+- Vista previa en movimiento: `image/*.mp4` en bucle al pasar el cursor (solo se carga en hover, `preload="none"`, para no penalizar la carga inicial). Indicador ▶.
+- Mapeo por nombre de archivo:
+  - Microbe_OPS → `MicrobeOps.png` / `MicrobeOps.mp4`
+  - Operación Éxodo → `OperacionExodo (1).png` (espacio codificado como `%20`) / `OperacioExodo.mp4`
+  - Naval Warfare → `NavalWarfare.png` / `NavalWarfare.mp4`
+  - Fast Waiter → `FastWaiterAndHauntedRestaurant.png` / `.mp4`
+  - Innovación Proyecto → `InnovacionProyecto.png` / `.mp4`
+  - Downhill Chaos → `DownhillChaos.png` / `.mp4`
+
+### Efectos interactivos
+- **Spotlight** (brillo radial que sigue el cursor) en tarjetas de proyectos y de habilidades (con `--mx`/`--my`).
+- **Tilt 3D sutil** (±6°) sobre cada tarjeta mediante un contenedor `.card__tilt` (no interfiere con la animación de entrada).
+- **Fondo con cuadrícula técnica sutil** (`.bg-grid`) y **barra de progreso de scroll** superior (`.scroll-progress`).
+- **Texto rotativo** en el subtítulo del hero (Unity / Unreal Engine 5 / C# & C++ / 3D Rigging).
+
+### Página de detalle
+- Nuevos `html/proyecto1.html`, `css/proyecto1.css` y `js/proyecto1.js` para **Microbe OPS**: galería (imagen + video con miniaturas) y ficha técnica (motor, lenguaje, género, plataforma, modos, red, interfaz, estado) más lista de características. Enlazada desde la tarjeta con «Ficha técnica».
+
+### Proyectos sustituidos
+- Se quitaron **ForniteFinal** y **Unity Proyect**.
+- Se añadieron **Innovación Proyecto** (github.com/wassup-999/InnovacionProyecto, C#/ShaderLab/HLSL) y **Downhill Chaos** (github.com/diegoapena/DownhillChaos, C#/ShaderLab/HLSL). Ambos son repos externos (no aparecen en la API de Diego27SEN), así que sus tarjetas usan la URL directa del repo y una descripción genérica basada en el lenguaje, porque no tienen README útil.
+
+### Contacto
+- Se añadió **itch.io** (https://b3nny-7.itch.io) y el **correo** diegobenitesv27@gmail.com (botón `mailto:`), en la sección de contacto, el footer y el JSON-LD.
+
+### Verificación
+- `node --check` sobre `js/index.js` y `js/proyecto1.js`: sin errores.
+- Capturas con Chrome headless (1440 px) de inicio, proyectos, contacto y de `html/proyecto1.html`: tema azul, imágenes y galería se ven correctamente.
+- Se confirmó que no quedan referencias a `styles.css` ni `script.js`.
+
+### Notas / pendientes
+- Los videos son pesados (varios superan 50–120 MB); solo se cargan al hacer hover. Si se quiere mejorar, conviene comprimirlos a GIF cortos o WebM.
+- La página de detalle cubre únicamente Microbe OPS; se puede generalizar el `js/proyecto1.js` para reutilizar la plantilla con otros proyectos.
+- Falta publicar/desplegar en GitHub Pages para validar en producción.
