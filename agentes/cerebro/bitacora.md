@@ -99,3 +99,23 @@ Se releyó `agentes/promts/promt_para_portafolio.md` (ahora 23 líneas) y se apl
 - Los videos son pesados (varios superan 50–120 MB); solo se cargan al hacer hover. Si se quiere mejorar, conviene comprimirlos a GIF cortos o WebM.
 - La página de detalle cubre únicamente Microbe OPS; se puede generalizar el `js/proyecto1.js` para reutilizar la plantilla con otros proyectos.
 - Falta publicar/desplegar en GitHub Pages para validar en producción.
+
+---
+
+## 2026-11-29 (3ª iteración) — Compresión del video de Operación Éxodo
+
+El push a GitHub fallaba porque `image/OperacioExodo.mp4` pesaba **117.63 MB** (límite duro de GitHub: 100 MB por archivo).
+
+### Cambios
+- Se instaló `ffmpeg` (winget, `Gyan.FFmpeg` 9.1) para poder re-encodear sin depender de software externo.
+- Se re-encodeó `image/OperacioExodo.mp4` con:
+  - Resolución: **2520×1184 → 1532×720** (escala proporcional, alto 720p, `flags=lanczos`).
+  - Códec: H.264 (`libx264`, perfil high, nivel 4.0), `-crf 29 -preset slow`, `yuv420p`.
+  - **Audio eliminado** (`-an`): las previsualizaciones web son mudas y no se usa la pista.
+  - `-movflags +faststart` para que empiece a reproducirse antes de descargarse completa.
+- Resultado: **117.63 MB → 19.71 MB** (−83 %), misma duración (78 s) y mismo nombre de archivo.
+
+### Notas
+- El nombre del archivo no cambió, así que `js/index.js` sigue apuntando a `image/OperacioExodo.mp4` sin tocar nada.
+- Se conservó una copia del original en `%LOCALAPPDATA%\Temp\opencode\OperacioExodo.original.mp4` (fuera del repo), por si hiciera falta.
+- Pendiente opcional: `NavalWarfare.mp4` (66.95 MB) y `FastWaiterAndHauntedRestaurant.mp4` (55.46 MB) superan el umbral de aviso de 50 MB de GitHub; no bloquean el push, pero podrían comprimirse igual.
