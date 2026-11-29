@@ -1,0 +1,54 @@
+# Bitácora
+
+Registro de cambios y decisiones del proyecto. Cada entrada indica qué se hizo, en qué archivos y por qué.
+
+---
+
+## 2026-11-28 — Lectura inicial del prompt
+
+- Se leyó `agentes/promts/promt_para_portafolio.md` (7 líneas).
+- Resumen del pedido: crear un portafolio web en tema oscuro, responsivo, con HTML/CSS/JS puro (`index.html`, `styles.css`, `script.js`) en la raíz del proyecto, usando como referencia visual https://kurusudes.github.io/ y los repositorios reales de https://api.github.com/users/Diego27SEN/repos.
+- Secciones solicitadas: Hero (Diego Benites, Diseño y Desarrollo de Videojuegos), Sobre mí, Proyectos destacados (tarjetas con repos reales, etiquetas de tecnologías y enlace al código) y Habilidades + Contacto (GitHub, Upwork).
+- Se revisó el estado del repositorio: contiene `.gitattributes`, `README.md`, y las carpetas vacías `css/`, `js/`, `image/`. No existe aún `index.html`.
+- No se modificó ningún archivo del sitio todavía. Solo se creó esta bitácora.
+
+---
+
+## 2026-11-29 — Construcción del portafolio
+
+### Investigación previa
+- Se revisó https://kurusudes.github.io/ como referencia visual: tema oscuro, tipografía display de gran tamaño, grano, secciones numeradas y tarjetas de proyecto.
+- Se consultó la API de GitHub (`/users/Diego27SEN/repos`) y se obtuvieron **42 repositorios públicos**.
+- Se inspeccionaron lenguajes y contenido raíz de los repos para elegir los destacados y describirlos con precisión. `PROYECTOEXODO` se descartó por estar vacío (solo README).
+- Repos destacados:
+  1. `Microbe_OPS` — Unity 6, C#, estrategia por turnos, IA y online con autoridad en servidor.
+  2. `OPERACIONEXODO` — Unreal Engine 5 (`.uproject`), C++ y TypeScript.
+  3. `NavalWarfare-PFINAL3CICLO-JDF` — Unity, C#, combate naval.
+  4. `FastWaiterAndHauntedRestaurant` — Unity, C#, prototipo de restaurante embrujado.
+  5. `ForniteFinal` — Unity, C#, shooter con ShaderLab.
+  6. `Unity-proyect` — proyecto colaborativo en Unity (`.unitypackage`).
+
+### Archivos creados
+- `index.html`: estructura semántica con Hero, marquee de tecnologías, Sobre mí, Proyectos, Habilidades, Contacto y footer. Incluye metadatos SEO/Open Graph, JSON-LD de tipo `Person`, favicon y `noscript` con enlaces directos.
+- `styles.css`: tema oscuro (`#07080c`), acento lima (`#c6ff4a`) y violeta, tipografías Syne/Inter/JetBrains Mono, grano y glows, tarjetas, animaciones de revelado, responsive en 1024/860/640 px y soporte de `prefers-reduced-motion`.
+- `script.js`: render de 6 tarjetas desde datos curados, sincronización con la API de GitHub (número de repos, lenguaje y fecha de actualización) con caché de 30 min en `sessionStorage`, menú móvil accesible, enlace activo por sección, año automático y animaciones con `IntersectionObserver`. Sin dependencias.
+- `image/favicon.svg`: monograma DB en formato SVG.
+
+### Ajustes de QA (Chrome headless)
+- Se probó el sitio a 1440×900 y 390×844 con capturas reales.
+- Se corrigió el tamaño del título del hero: `BENITES` se solapaba con la tarjeta de código en escritorio.
+- Se corrigió el desbordamiento horizontal del título en móvil (`12.5vw`).
+- Se ajustó el título de contacto: pasó de «¿Construimos algo juntos?» a «¿Hacemos algo juntos?» y se redujo en móvil para evitar el recorte de la palabra.
+- Se verificó que `document.scrollWidth` coincide con el viewport móvil (390 px) y que `node --check script.js` no reporta errores.
+
+### Otros cambios
+- `README.md`: se reemplazó el texto mínimo por una descripción del sitio, estructura de archivos, secciones e instrucciones de desarrollo local.
+- Las carpetas vacías `css/` y `js/` se mantuvieron sin cambios.
+- No se modificó `agentes/promts/promt_para_portafolio.md`.
+
+### Notas / pendientes
+- La API pública de GitHub sin token tiene un límite de 60 peticiones por hora; la caché de sesión mitiga el problema y hay datos de respaldo.
+- Las descripciones de las tarjetas son curadas (varios repos no tienen descripción ni README útil); `ForniteFinal` conserva el nombre exacto del repositorio.
+- El sitio no define correo electrónico porque el prompt no lo proporciona: el contacto usa GitHub y Upwork.
+- No se inventó una ubicación: el bloque de contacto solo indica «Trabajo remoto · Freelance».
+- Falta publicar/desplegar para validar en GitHub Pages (el repo ya se llama `Diego27SEN.github.io`).

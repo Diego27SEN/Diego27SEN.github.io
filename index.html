@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diego Benites — Diseño y Desarrollo de Videojuegos</title>
+  <meta name="description" content="Portafolio de Diego Benites, estudiante de Diseño y Desarrollo de Videojuegos. Proyectos en Unity y Unreal Engine 5, programación en C# y C++, modelado 3D y shaders." />
+  <meta name="author" content="Diego Benites" />
+  <meta name="theme-color" content="#07080c" />
+  <link rel="canonical" href="https://diego27sen.github.io/" />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Diego Benites — Diseño y Desarrollo de Videojuegos" />
+  <meta property="og:description" content="Proyectos reales en Unity y Unreal Engine 5: gameplay, sistemas, shaders y trabajo en equipo." />
+  <meta property="og:url" content="https://diego27sen.github.io/" />
+  <meta property="og:site_name" content="Diego Benites" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Diego Benites — Diseño y Desarrollo de Videojuegos" />
+  <meta name="twitter:description" content="Proyectos reales en Unity y Unreal Engine 5: gameplay, sistemas, shaders y trabajo en equipo." />
+
+  <link rel="icon" href="image/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Diego Benites",
+      "jobTitle": "Estudiante de Diseño y Desarrollo de Videojuegos",
+      "url": "https://github.com/Diego27SEN",
+      "sameAs": [
+        "https://github.com/Diego27SEN",
+        "https://www.upwork.com/freelancers/~01a2d9743312f8c9af"
+      ],
+      "knowsAbout": ["Unity", "Unreal Engine 5", "C#", "C++", "Game Design", "3D Modeling", "Shaders"]
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="glow glow--a" aria-hidden="true"></div>
+  <div class="glow glow--b" aria-hidden="true"></div>
+
+  <!-- ================= NAV ================= -->
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="#inicio" aria-label="Diego Benites, ir al inicio">
+      <span class="nav__mark">DB</span>
+      <span class="nav__name">Diego Benites</span>
+    </a>
+
+    <nav class="nav__links" id="navLinks" aria-label="Navegación principal">
+      <a href="#inicio">Inicio</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#habilidades">Habilidades</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+
+    <div class="nav__actions">
+      <a class="nav__cta" href="https://github.com/Diego27SEN" target="_blank" rel="noopener">
+        GitHub
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+      </a>
+      <button class="nav__toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir menú">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="inicio">
+      <div class="hero__inner">
+        <div class="hero__copy">
+          <p class="kicker reveal">
+            <span class="kicker__dot" aria-hidden="true"></span>
+            Disponible para proyectos · 2026
+          </p>
+
+          <h1 class="hero__title reveal">
+            <span class="hero__line">Diego</span>
+            <span class="hero__line hero__line--outline">Benites</span>
+          </h1>
+
+          <p class="hero__role reveal">
+            Estudiante de <strong>Diseño y Desarrollo de Videojuegos</strong>
+          </p>
+
+          <p class="hero__text reveal">
+            Diseño y programo experiencias de juego: desde las mecánicas y los sistemas
+            hasta los shaders, la puesta en escena y el trabajo en equipo que hace posible
+            terminar un proyecto.
+          </p>
+
+          <div class="hero__cta reveal">
+            <a class="btn btn--solid" href="https://github.com/Diego27SEN" target="_blank" rel="noopener">
+              <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.93.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" /></svg>
+              Ver GitHub
+            </a>
+            <a class="btn btn--ghost" href="#proyectos">
+              Explorar proyectos
+              <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7" /></svg>
+            </a>
+          </div>
+
+          <dl class="hero__stats reveal">
+            <div>
+              <dt>Proyectos</dt>
+              <dd><span data-stat="repos">40</span>+</dd>
+            </div>
+            <div>
+              <dt>Motores</dt>
+              <dd>Unity · UE5</dd>
+            </div>
+            <div>
+              <dt>Enfoque</dt>
+              <dd>Gameplay &amp; sistemas</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero__visual reveal" aria-hidden="true">
+          <div class="orb"></div>
+
+          <div class="code-card" id="codeCard">
+            <div class="code-card__bar">
+              <span class="code-card__dots"><i></i><i></i><i></i></span>
+              <span class="code-card__file">player.cs</span>
+            </div>
+            <pre class="code-card__code"><code><span class="c-key">class</span> <span class="c-type">Player</span> : <span class="c-type">MonoBehaviour</span>
+{
+    <span class="c-key">public</span> <span class="c-type">string</span> name = <span class="c-str">"Diego Benites"</span>;
+    <span class="c-key">public</span> <span class="c-type">string</span> role = <span class="c-str">"Game Developer"</span>;
+
+    <span class="c-key">public</span> <span class="c-type">string</span>[] stack = {
+        <span class="c-str">"Unity"</span>, <span class="c-str">"Unreal Engine 5"</span>,
+        <span class="c-str">"C#"</span>, <span class="c-str">"C++"</span>
+    };
+
+    <span class="c-key">public</span> <span class="c-type">bool</span> learning = <span class="c-key">true</span>;
+    <span class="c-key">public</span> <span class="c-type">bool</span> openToWork = <span class="c-key">true</span>;
+}</code></pre>
+            <div class="code-card__status">
+              <span class="code-card__pulse"></span>
+              compilando ideas…
+            </div>
+          </div>
+
+          <span class="float-chip float-chip--1">Unity</span>
+          <span class="float-chip float-chip--2">Unreal Engine 5</span>
+          <span class="float-chip float-chip--3">C#</span>
+          <span class="float-chip float-chip--4">C++</span>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#sobre-mi" aria-label="Bajar a Sobre mí">
+        <span>Scroll</span>
+        <i aria-hidden="true"></i>
+      </a>
+    </section>
+
+    <!-- ================= MARQUEE ================= -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Unity</span><i>✦</i><span>Unreal Engine 5</span><i>✦</i><span>C#</span><i>✦</i><span>C++</span><i>✦</i><span>3ds Max</span><i>✦</i><span>Blender</span><i>✦</i><span>Git</span><i>✦</i><span>ShaderLab</span><i>✦</i>
+        <span>Unity</span><i>✦</i><span>Unreal Engine 5</span><i>✦</i><span>C#</span><i>✦</i><span>C++</span><i>✦</i><span>3ds Max</span><i>✦</i><span>Blender</span><i>✦</i><span>Git</span><i>✦</i><span>ShaderLab</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ================= SOBRE MÍ ================= -->
+    <section class="section about" id="sobre-mi">
+      <div class="section__head reveal">
+        <p class="section__label"><span>01</span> Sobre mí</p>
+        <h2 class="section__title">Código, diseño y jugabilidad<br />en el mismo sitio.</h2>
+      </div>
+
+      <div class="about__grid">
+        <div class="about__text reveal">
+          <p>
+            Soy estudiante de <strong>Diseño y Desarrollo de Videojuegos</strong> y me interesa
+            todo lo que ocurre entre una idea y el momento en que alguien pulsa “jugar”.
+            Trabajo con <strong>Unity</strong> y <strong>Unreal Engine 5</strong> para construir
+            prototipos y proyectos completos, cuidando tanto la lógica como la sensación
+            en pantalla.
+          </p>
+          <p>
+            Disfruto convertir reglas complejas en sistemas claros: combate por turnos,
+            multiplayer, shaders, UI y herramientas internas. También modelado 3D con
+            <strong>3ds Max</strong> y <strong>Blender</strong>, porque entender el arte
+            ayuda a programar mejores juegos.
+          </p>
+          <p>
+            Fuera del editor, me organizo con Git, documento lo que hago y prefiero
+            equipos donde se comparte el conocimiento. Aprender algo nuevo cada semana
+            es parte del plan.
+          </p>
+
+          <ul class="about__facts">
+            <li><span>01</span> Gameplay y sistemas</li>
+            <li><span>02</span> Prototipado rápido</li>
+            <li><span>03</span> Arte 3D y shaders</li>
+            <li><span>04</span> Trabajo en equipo</li>
+          </ul>
+        </div>
+
+        <div class="soft-skills reveal">
+          <p class="soft-skills__label">Habilidades blandas</p>
+
+          <article class="soft-card">
+            <span class="soft-card__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /></svg>
+            </span>
+            <div>
+              <h3>Trabajo en equipo</h3>
+              <p>Colaboración con arte, diseño y programación, con comunicación clara y feedback constante.</p>
+            </div>
+          </article>
+
+          <article class="soft-card">
+            <span class="soft-card__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" /></svg>
+            </span>
+            <div>
+              <h3>Organización</h3>
+              <p>Planificación por hitos, control de versiones y documentación para no perder el rumbo.</p>
+            </div>
+          </article>
+
+          <article class="soft-card">
+            <span class="soft-card__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 1 7 7c0 2.4-1.2 4.5-3 5.7V17a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-2.3A7 7 0 0 1 12 2ZM9 22h6M12 6v5M9.5 8.5 12 11l2.5-2.5" /></svg>
+            </span>
+            <div>
+              <h3>Resolución de problemas</h3>
+              <p>Depuración metódica: aislar el fallo, entender la causa y validar la solución.</p>
+            </div>
+          </article>
+
+          <article class="soft-card">
+            <span class="soft-card__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2ZM8 7h8M8 11h5" /></svg>
+            </span>
+            <div>
+              <h3>Aprendizaje continuo</h3>
+              <p>Exploro herramientas y flujos nuevos —desde UI Toolkit hasta Cloud Code— y los aplico.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROYECTOS ================= -->
+    <section class="section projects" id="proyectos">
+      <div class="section__head section__head--row reveal">
+        <div>
+          <p class="section__label"><span>02</span> Proyectos</p>
+          <h2 class="section__title">Trabajo real,<br />publicado en GitHub.</h2>
+        </div>
+        <a class="link-arrow" href="https://github.com/Diego27SEN?tab=repositories" target="_blank" rel="noopener">
+          Ver todos los repositorios
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+        </a>
+      </div>
+
+      <p class="projects__note reveal">
+        Una selección de mis repositorios públicos. Los datos se sincronizan en tiempo
+        real con la API de GitHub cuando está disponible.
+      </p>
+
+      <div class="projects__grid" id="projectsGrid">
+        <!-- Las tarjetas se generan en script.js -->
+      </div>
+
+      <noscript>
+        <div class="projects__fallback">
+          <p>Activa JavaScript para ver las tarjetas, o entra directo a los proyectos:</p>
+          <ul>
+            <li><a href="https://github.com/Diego27SEN/Microbe_OPS">Microbe_OPS</a></li>
+            <li><a href="https://github.com/Diego27SEN/OPERACIONEXODO">OPERACIONEXODO</a></li>
+            <li><a href="https://github.com/Diego27SEN/NavalWarfare-PFINAL3CICLO-JDF">NavalWarfare</a></li>
+            <li><a href="https://github.com/Diego27SEN/FastWaiterAndHauntedRestaurant">Fast Waiter &amp; Haunted Restaurant</a></li>
+            <li><a href="https://github.com/Diego27SEN/ForniteFinal">ForniteFinal</a></li>
+            <li><a href="https://github.com/Diego27SEN/Unity-proyect">Unity Proyect</a></li>
+          </ul>
+        </div>
+      </noscript>
+    </section>
+
+    <!-- ================= HABILIDADES ================= -->
+    <section class="section skills" id="habilidades">
+      <div class="section__head reveal">
+        <p class="section__label"><span>03</span> Habilidades</p>
+        <h2 class="section__title">Herramientas con las que<br />construyo.</h2>
+      </div>
+
+      <div class="skills__grid">
+        <article class="skill-group reveal">
+          <p class="skill-group__num">01</p>
+          <h3>Motores</h3>
+          <ul>
+            <li><span class="skill-dot skill-dot--unity"></span>Unity 6</li>
+            <li><span class="skill-dot skill-dot--ue"></span>Unreal Engine 5</li>
+          </ul>
+        </article>
+
+        <article class="skill-group reveal">
+          <p class="skill-group__num">02</p>
+          <h3>Lenguajes</h3>
+          <ul>
+            <li><span class="skill-dot skill-dot--csharp"></span>C#</li>
+            <li><span class="skill-dot skill-dot--cpp"></span>C++</li>
+            <li><span class="skill-dot skill-dot--shader"></span>ShaderLab / HLSL</li>
+          </ul>
+        </article>
+
+        <article class="skill-group reveal">
+          <p class="skill-group__num">03</p>
+          <h3>Arte 3D</h3>
+          <ul>
+            <li><span class="skill-dot skill-dot--max"></span>3ds Max</li>
+            <li><span class="skill-dot skill-dot--blender"></span>Blender</li>
+            <li><span class="skill-dot skill-dot--design"></span>Diseño de niveles</li>
+          </ul>
+        </article>
+
+        <article class="skill-group reveal">
+          <p class="skill-group__num">04</p>
+          <h3>Herramientas</h3>
+          <ul>
+            <li><span class="skill-dot skill-dot--git"></span>Git / GitHub</li>
+            <li><span class="skill-dot skill-dot--ui"></span>UI Toolkit</li>
+            <li><span class="skill-dot skill-dot--cloud"></span>Unity Cloud Code</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="skills__strip reveal">
+        <span>Game design</span>
+        <span>Prototipado</span>
+        <span>Sistemas de combate</span>
+        <span>Multiplayer</span>
+        <span>Shaders</span>
+        <span>Documentación</span>
+        <span>Scrum</span>
+      </div>
+    </section>
+
+    <!-- ================= CONTACTO ================= -->
+    <section class="section contact" id="contacto">
+      <div class="contact__panel reveal">
+        <p class="section__label"><span>04</span> Contacto</p>
+
+        <h2 class="contact__title">¿Hacemos<br /><em>algo</em> juntos?</h2>
+
+        <p class="contact__text">
+          Estoy abierto a proyectos freelance, colaboraciones y oportunidades donde pueda
+          aportar gameplay, sistemas o arte técnico. Escríbeme por GitHub o Upwork.
+        </p>
+
+        <div class="contact__actions">
+          <a class="btn btn--solid" href="https://github.com/Diego27SEN" target="_blank" rel="noopener">
+            <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.93.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" /></svg>
+            github.com/Diego27SEN
+          </a>
+          <a class="btn btn--ghost" href="https://www.upwork.com/freelancers/~01a2d9743312f8c9af?mp_source=share" target="_blank" rel="noopener">
+            Ver perfil en Upwork
+            <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+          </a>
+        </div>
+
+        <div class="contact__meta">
+          <span><i class="status-dot" aria-hidden="true"></i> Disponible para proyectos</span>
+          <span>Trabajo remoto · Freelance</span>
+        </div>
+
+        <span class="contact__monogram" aria-hidden="true">DB</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <a class="footer__brand" href="#inicio">
+        <span class="nav__mark">DB</span>
+        <span>Diego Benites</span>
+      </a>
+
+      <p class="footer__line">Diseñado y construido con HTML, CSS y JavaScript puro.</p>
+
+      <div class="footer__links">
+        <a href="https://github.com/Diego27SEN" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.upwork.com/freelancers/~01a2d9743312f8c9af?mp_source=share" target="_blank" rel="noopener">Upwork</a>
+        <a href="#inicio">Volver arriba ↑</a>
+      </div>
+    </div>
+    <p class="footer__fine">© <span id="year">2026</span> Diego Benites · Todos los derechos reservados.</p>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
