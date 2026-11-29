@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="css/index.css" />
 
   <script type="application/ld+json">
     {
@@ -34,6 +34,7 @@
       "url": "https://github.com/Diego27SEN",
       "sameAs": [
         "https://github.com/Diego27SEN",
+        "https://b3nny-7.itch.io",
         "https://www.upwork.com/freelancers/~01a2d9743312f8c9af"
       ],
       "knowsAbout": ["Unity", "Unreal Engine 5", "C#", "C++", "Game Design", "3D Modeling", "Shaders"]
@@ -43,6 +44,8 @@
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
   <div class="glow glow--a" aria-hidden="true"></div>
   <div class="glow glow--b" aria-hidden="true"></div>
@@ -89,7 +92,10 @@
           </h1>
 
           <p class="hero__role reveal">
-            Estudiante de <strong>Diseño y Desarrollo de Videojuegos</strong>
+            Estudiante de Diseño y Desarrollo de Videojuegos ·
+            <span class="hero__rotate" aria-hidden="true">
+              <span class="hero__rotate-inner" id="heroRotate">Unity</span>
+            </span>
           </p>
 
           <p class="hero__text reveal">
@@ -269,8 +275,8 @@
       </div>
 
       <p class="projects__note reveal">
-        Una selección de mis repositorios públicos. Los datos se sincronizan en tiempo
-        real con la API de GitHub cuando está disponible.
+        Una selección de mis proyectos. Pasa el cursor sobre una tarjeta para ver una
+        vista previa en movimiento.
       </p>
 
       <div class="projects__grid" id="projectsGrid">
@@ -285,8 +291,8 @@
             <li><a href="https://github.com/Diego27SEN/OPERACIONEXODO">OPERACIONEXODO</a></li>
             <li><a href="https://github.com/Diego27SEN/NavalWarfare-PFINAL3CICLO-JDF">NavalWarfare</a></li>
             <li><a href="https://github.com/Diego27SEN/FastWaiterAndHauntedRestaurant">Fast Waiter &amp; Haunted Restaurant</a></li>
-            <li><a href="https://github.com/Diego27SEN/ForniteFinal">ForniteFinal</a></li>
-            <li><a href="https://github.com/Diego27SEN/Unity-proyect">Unity Proyect</a></li>
+            <li><a href="https://github.com/wassup-999/InnovacionProyecto">Innovación Proyecto</a></li>
+            <li><a href="https://github.com/diegoapena/DownhillChaos">Downhill Chaos</a></li>
           </ul>
         </div>
       </noscript>
@@ -360,16 +366,25 @@
 
         <p class="contact__text">
           Estoy abierto a proyectos freelance, colaboraciones y oportunidades donde pueda
-          aportar gameplay, sistemas o arte técnico. Escríbeme por GitHub o Upwork.
+          aportar gameplay, sistemas o arte técnico. Escríbeme por correo, GitHub, Upwork
+          o juega algo en itch.io.
         </p>
 
         <div class="contact__actions">
-          <a class="btn btn--solid" href="https://github.com/Diego27SEN" target="_blank" rel="noopener">
+          <a class="btn btn--solid" href="mailto:diegobenitesv27@gmail.com">
+            <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6" /></svg>
+            diegobenitesv27@gmail.com
+          </a>
+          <a class="btn btn--ghost" href="https://github.com/Diego27SEN" target="_blank" rel="noopener">
             <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.93.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" /></svg>
-            github.com/Diego27SEN
+            GitHub
+          </a>
+          <a class="btn btn--ghost" href="https://b3nny-7.itch.io" target="_blank" rel="noopener">
+            Juega en itch.io
+            <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
           </a>
           <a class="btn btn--ghost" href="https://www.upwork.com/freelancers/~01a2d9743312f8c9af?mp_source=share" target="_blank" rel="noopener">
-            Ver perfil en Upwork
+            Perfil en Upwork
             <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
           </a>
         </div>
@@ -396,13 +411,15 @@
 
       <div class="footer__links">
         <a href="https://github.com/Diego27SEN" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://b3nny-7.itch.io" target="_blank" rel="noopener">itch.io</a>
         <a href="https://www.upwork.com/freelancers/~01a2d9743312f8c9af?mp_source=share" target="_blank" rel="noopener">Upwork</a>
+        <a href="mailto:diegobenitesv27@gmail.com">Email</a>
         <a href="#inicio">Volver arriba ↑</a>
       </div>
     </div>
     <p class="footer__fine">© <span id="year">2026</span> Diego Benites · Todos los derechos reservados.</p>
   </footer>
 
-  <script src="script.js" defer></script>
+  <script src="js/index.js" defer></script>
 </body>
 </html>
