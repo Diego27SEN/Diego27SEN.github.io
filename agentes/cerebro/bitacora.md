@@ -171,16 +171,19 @@ La informaciÃ³n se sacÃ³ de los repositorios:
 
 ---
 
-## 2026-12-02 (5ª iteración) — El enlace a la ficha técnica no se veía
+## 2026-12-02 (5Âª iteraciÃ³n) â€” El enlace a la ficha tÃ©cnica no se veÃ­a
 
-El usuario reportó que seguía sin poder ver la ficha técnica. Las páginas ya existían y respondían 200, pero el enlace era un texto de 9.5 px en gris al fondo de la tarjeta: pasaba desapercibido.
+El usuario reportÃ³ que seguÃ­a sin poder ver la ficha tÃ©cnica. Las pÃ¡ginas ya existÃ­an y respondÃ­an 200, pero el enlace era un texto de 9.5 px en gris al fondo de la tarjeta: pasaba desapercibido.
 
 ### Cambios
-- `.card__link--detail` ahora es una píldora visible: borde y fondo azul, texto en `--accent`, padding, radio 999 px y flecha. En hover se ilumina.
-- La **imagen** de la tarjeta ahora es un `<a>` que abre la ficha; el **título** también es enlace.
-- `.card__links` con `flex-wrap` para que en móvil no se apriete.
+- `.card__link--detail` ahora es una pÃ­ldora visible: borde y fondo azul, texto en `--accent`, padding, radio 999 px y flecha. En hover se ilumina.
+- La **imagen** de la tarjeta ahora es un `<a>` que abre la ficha; el **tÃ­tulo** tambiÃ©n es enlace.
+- `.card__links` con `flex-wrap` para que en mÃ³vil no se apriete.
 
-### Verificación
-- Chrome headless: la imagen y el título son `A` con `href=html/proyecto1.html`; el clic en la imagen navega a la ficha.
-- Móvil 390 px: `scrollWidth === innerWidth` (390) y la fila de enlaces mide 308 px dentro de una tarjeta de 350 px.
+### VerificaciÃ³n
+- Chrome headless: la imagen y el tÃ­tulo son `A` con `href=html/proyecto1.html`; el clic en la imagen navega a la ficha.
+- MÃ³vil 390 px: `scrollWidth === innerWidth` (390) y la fila de enlaces mide 308 px dentro de una tarjeta de 350 px.
 - 0 errores de consola.
+
+### Incidente de despliegue
+El primer push de esta iteraciÃ³n rompiÃ³ el build de GitHub Pages: PowerShell escribiÃ³ `bitacora.md` en ANSI y Jekyll fallÃ³ con Â«invalid byte sequence in UTF-8Â». Se restaurÃ³ el archivo desde el commit anterior y se reescribiÃ³ en UTF-8 sin BOM con `.NET UTF8Encoding(False)`.
