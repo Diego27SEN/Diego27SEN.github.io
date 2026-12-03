@@ -168,3 +168,19 @@ La informaciÃ³n se sacÃ³ de los repositorios:
 ### Notas
 - `README.md` actualizado con la nueva estructura y las seis fichas.
 - Los cambios **no se han commiteado ni pusheado**.
+
+---
+
+## 2026-12-02 (5ª iteración) — El enlace a la ficha técnica no se veía
+
+El usuario reportó que seguía sin poder ver la ficha técnica. Las páginas ya existían y respondían 200, pero el enlace era un texto de 9.5 px en gris al fondo de la tarjeta: pasaba desapercibido.
+
+### Cambios
+- `.card__link--detail` ahora es una píldora visible: borde y fondo azul, texto en `--accent`, padding, radio 999 px y flecha. En hover se ilumina.
+- La **imagen** de la tarjeta ahora es un `<a>` que abre la ficha; el **título** también es enlace.
+- `.card__links` con `flex-wrap` para que en móvil no se apriete.
+
+### Verificación
+- Chrome headless: la imagen y el título son `A` con `href=html/proyecto1.html`; el clic en la imagen navega a la ficha.
+- Móvil 390 px: `scrollWidth === innerWidth` (390) y la fila de enlaces mide 308 px dentro de una tarjeta de 350 px.
+- 0 errores de consola.

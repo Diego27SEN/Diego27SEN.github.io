@@ -126,13 +126,24 @@
 
       const detailLink = project.detail
         ? `<a class="card__link card__link--detail" href="${escapeHTML(project.detail)}"
-              aria-label="Ver la ficha técnica de ${escapeHTML(project.name)}">Ficha técnica</a>`
+              aria-label="Ver la ficha técnica de ${escapeHTML(project.name)}">
+             Ficha técnica ${arrowIcon}
+           </a>`
         : "";
+
+      // La imagen y el título también abren la ficha técnica
+      const mediaTag = project.detail ? "a" : "div";
+      const mediaAttrs = project.detail
+        ? ` href="${escapeHTML(project.detail)}" aria-label="Abrir la ficha técnica de ${escapeHTML(project.name)}"`
+        : "";
+      const title = project.detail
+        ? `<a class="card__title-link" href="${escapeHTML(project.detail)}">${escapeHTML(project.name)}</a>`
+        : escapeHTML(project.name);
 
       return `
         <article class="card" data-repo="${escapeHTML(project.repo)}" data-video="${escapeHTML(project.video)}" data-lang-fixed="${project.langFixed ? "true" : "false"}">
           <div class="card__tilt">
-            <div class="card__media">
+            <${mediaTag} class="card__media"${mediaAttrs}>
               <div class="card__media-fallback" aria-hidden="true"><span>${num}</span></div>
               <img src="${escapeHTML(project.img)}" alt="Captura de ${escapeHTML(project.name)}" loading="lazy" />
               <video class="card__video" muted loop playsinline preload="none"
@@ -142,10 +153,10 @@
               <span class="card__play" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
               </span>
-            </div>
+            </${mediaTag}>
             <div class="card__body">
               <div class="card__top">
-                <h3>${escapeHTML(project.name)}</h3>
+                <h3>${title}</h3>
                 <span class="card__lang">${escapeHTML(project.lang)}</span>
               </div>
               <p class="card__desc">${escapeHTML(project.desc)}</p>
