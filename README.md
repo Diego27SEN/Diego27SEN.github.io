@@ -12,11 +12,24 @@ frameworks ni dependencias de build.
 index.html             Página principal del portafolio
 css/index.css          Estilos y tema (azul oscuro, responsive)
 js/index.js            Render de proyectos, efectos interactivos y navegación
-html/proyecto1.html    Página de detalle (galería + ficha técnica)
-css/proyecto1.css      Estilos de la página de detalle
-js/proyecto1.js        Datos y render de la página de detalle
+html/proyecto1.html    Ficha técnica — Microbe OPS
+html/proyecto2.html    Ficha técnica — Operación Éxodo
+html/proyecto3.html    Ficha técnica — Naval Warfare
+html/proyecto4.html    Ficha técnica — Fast Waiter & Haunted Restaurant
+html/proyecto5.html    Ficha técnica — Innovación Proyecto
+html/proyecto6.html    Ficha técnica — Downhill Chaos
+css/proyecto.css       Estilos compartidos de las fichas técnicas
+js/proyecto.js         Datos y render de las fichas (según data-project)
 image/                 Imágenes, videos (vista previa) y favicon del sitio
 ```
+
+### Fichas técnicas
+
+Cada proyecto tiene su propia página de detalle con galería (capturas + video),
+ficha técnica y lista de características. Las seis páginas comparten
+`css/proyecto.css` y `js/proyecto.js`; el proyecto se elige con
+`<body data-project="...">` (`microbe-ops`, `exodo`, `naval`, `fastwaiter`,
+`innovacion`, `downhill`).
 
 ## Secciones de la página principal
 

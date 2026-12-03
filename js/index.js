@@ -26,13 +26,15 @@
     {
       name: "Operación Éxodo",
       repo: "OPERACIONEXODO",
-      engine: "Unreal Engine 5",
-      lang: "C++",
-      desc: "Proyecto desarrollado en Unreal Engine 5 con C++, contenido propio, plugins y una arquitectura montada directamente sobre el motor.",
-      tags: ["Unreal Engine 5", "C++", "Plugins"],
+      engine: "Unreal Engine 5.7",
+      lang: "Blueprints",
+      langFixed: true,
+      desc: "TPS de supervivencia con zombis en Unreal Engine 5.7: soldado SWAT, armas con recarga, IA con Behavior Trees, trampas y rescate de supervivientes en escenarios desérticos.",
+      tags: ["Unreal Engine 5.7", "Blueprints", "TPS", "Git LFS"],
       img: "image/OperacionExodo%20(1).png",
       video: "image/OperacioExodo.mp4",
-      url: "https://github.com/Diego27SEN/OPERACIONEXODO"
+      url: "https://github.com/Diego27SEN/OPERACIONEXODO",
+      detail: "html/proyecto2.html"
     },
     {
       name: "Naval Warfare",
@@ -43,7 +45,8 @@
       tags: ["Unity", "C#", "ShaderLab", "Gameplay"],
       img: "image/NavalWarfare.png",
       video: "image/NavalWarfare.mp4",
-      url: "https://github.com/Diego27SEN/NavalWarfare-PFINAL3CICLO-JDF"
+      url: "https://github.com/Diego27SEN/NavalWarfare-PFINAL3CICLO-JDF",
+      detail: "html/proyecto3.html"
     },
     {
       name: "Fast Waiter & Haunted Restaurant",
@@ -54,7 +57,8 @@
       tags: ["Unity", "C#", "Gameplay"],
       img: "image/FastWaiterAndHauntedRestaurant.png",
       video: "image/FastWaiterAndHauntedRestaurant.mp4",
-      url: "https://github.com/Diego27SEN/FastWaiterAndHauntedRestaurant"
+      url: "https://github.com/Diego27SEN/FastWaiterAndHauntedRestaurant",
+      detail: "html/proyecto4.html"
     },
     {
       name: "Innovación Proyecto",
@@ -65,7 +69,8 @@
       tags: ["Unity", "C#", "ShaderLab"],
       img: "image/InnovacionProyecto.png",
       video: "image/InnovacionProyecto.mp4",
-      url: "https://github.com/wassup-999/InnovacionProyecto"
+      url: "https://github.com/wassup-999/InnovacionProyecto",
+      detail: "html/proyecto5.html"
     },
     {
       name: "Downhill Chaos",
@@ -76,7 +81,8 @@
       tags: ["Unity", "C#", "Física", "ShaderLab"],
       img: "image/DownhillChaos.png",
       video: "image/DownhillChaos.mp4",
-      url: "https://github.com/diegoapena/DownhillChaos"
+      url: "https://github.com/diegoapena/DownhillChaos",
+      detail: "html/proyecto6.html"
     }
   ];
 
@@ -124,7 +130,7 @@
         : "";
 
       return `
-        <article class="card" data-repo="${escapeHTML(project.repo)}" data-video="${escapeHTML(project.video)}">
+        <article class="card" data-repo="${escapeHTML(project.repo)}" data-video="${escapeHTML(project.video)}" data-lang-fixed="${project.langFixed ? "true" : "false"}">
           <div class="card__tilt">
             <div class="card__media">
               <div class="card__media-fallback" aria-hidden="true"><span>${num}</span></div>
@@ -270,7 +276,7 @@
       const repo = byName.get(card.dataset.repo.toLowerCase());
       if (!repo) return;
 
-      if (repo.language) {
+      if (repo.language && card.dataset.langFixed !== "true") {
         const lang = $(".card__lang", card);
         if (lang) lang.textContent = repo.language;
       }

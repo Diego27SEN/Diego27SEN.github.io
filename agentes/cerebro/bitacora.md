@@ -119,3 +119,52 @@ El push a GitHub fallaba porque `image/OperacioExodo.mp4` pesaba **117.63 MB** (
 - El nombre del archivo no cambió, así que `js/index.js` sigue apuntando a `image/OperacioExodo.mp4` sin tocar nada.
 - Se conservó una copia del original en `%LOCALAPPDATA%\Temp\opencode\OperacioExodo.original.mp4` (fuera del repo), por si hiciera falta.
 - Pendiente opcional: `NavalWarfare.mp4` (66.95 MB) y `FastWaiterAndHauntedRestaurant.mp4` (55.46 MB) superan el umbral de aviso de 50 MB de GitHub; no bloquean el push, pero podrían comprimirse igual.
+
+---
+
+## 2026-12-02 (4ª iteración) — Fichas técnicas de los 5 proyectos restantes
+
+Se leyó `agentes/promts/promt_para_portafolio.md`: pedía completar la ficha técnica de los cinco proyectos que aún no la tenían (todos menos Microbe OPS).
+
+### Páginas nuevas
+- `html/proyecto2.html` — Operación Éxodo
+- `html/proyecto3.html` — Naval Warfare
+- `html/proyecto4.html` — Fast Waiter & Haunted Restaurant
+- `html/proyecto5.html` — Innovación Proyecto
+- `html/proyecto6.html` — Downhill Chaos
+
+Cada una incluye galería (capturas + video), ficha técnica y lista de características, con el mismo diseño oscuro/azul que `proyecto1.html`.
+
+### Refactor para no duplicar código
+- `css/proyecto1.css` → **`css/proyecto.css`** (estilos compartidos por las 6 fichas).
+- `js/proyecto1.js` → **`js/proyecto.js`**: ahora contiene un mapa `PROJECTS` con los datos de los seis proyectos y elige cuál renderizar según `<body data-project="...">`. Claves: `microbe-ops`, `exodo`, `naval`, `fastwaiter`, `innovacion`, `downhill`.
+- `html/proyecto1.html` actualizado a los archivos compartidos; se eliminaron `css/proyecto1.css` y `js/proyecto1.js` con `git rm`.
+- Los enlaces «Volver» de las fichas apuntan a `../index.html#proyectos`.
+
+### Datos reales usados (nada inventado)
+La información se sacó de los repositorios:
+- `ProjectSettings/ProjectVersion.txt` → versión exacta de Unity: Naval `6000.3.9f1`, Fast Waiter `6000.0.59f2`, Innovación `6000.3.25f1`, Downhill `6000.3.23f1`.
+- `OPERACIONEXODO.uproject` → **Unreal Engine 5.7** y plugins `ModelingToolsEditorMode` / `GameplayStateTree`.
+- `Packages/manifest.json` → URP, Cinemachine, Input System, AI Navigation, DOTween, Feel, Odin, Addressables, UI Toolkit, etc.
+- Nombres reales de escenas y scripts (`DiceTurnController`, `ShipController`, `RaycastCar`, `HazardSpawner`, `ControllerMesero`, `ScriptsNPC`, `GameManager`, `AudioManager`…).
+- `Bitacora/InfromeDelProyectoFinal.txt` de Operación Éxodo → mecánicas, IA, armas, HUD y flujo de juego.
+
+### Portada (`js/index.js`)
+- Se añadió `detail` a los cinco proyectos restantes, así que las **6 tarjetas** muestran el enlace «Ficha técnica».
+- Se corrigió la tarjeta de Operación Éxodo: motor `Unreal Engine 5.7`, lenguaje `Blueprints` (el repo no tiene C++ de gameplay), descripción y tags ajustados a lo que hay realmente.
+- Se añadió `data-lang-fixed` para que la API de GitHub no sobrescriba ese «Blueprints» con el lenguaje detectado (C++ del stub de la plantilla).
+
+### Corrección responsive
+- El título de las fichas (`clamp(3rem, 9vw, 6.5rem)`) desbordaba en móvil con nombres largos: «Innovación Proyecto» generaba `scrollWidth` 514 px en un viewport de 390 px.
+- Se cambió a `clamp(1.9rem, 8.5vw, 6.5rem)` con `overflow-wrap: break-word`. Ahora `document.scrollWidth === innerWidth` (390 px) en las tres fichas con títulos largos.
+
+### Verificación
+- `node --check` en `js/index.js` y `js/proyecto.js`: sin errores.
+- Chrome headless: las 6 fichas cargan con 0 errores de consola, sin imágenes rotas (`naturalWidth > 0`), con 8 filas de ficha técnica y sus características.
+- Galería: el visor cambia a `<video>` y reproduce `OperacioExodo.mp4` (1532×720, 78 s, `readyState 4`, sin errores).
+- Portada: 6 tarjetas y 6 enlaces «Ficha técnica» apuntando a `proyecto1..6.html`.
+- Móvil 390 px verificado en proyecto2, proyecto3 y proyecto5: sin desbordamiento horizontal.
+
+### Notas
+- `README.md` actualizado con la nueva estructura y las seis fichas.
+- Los cambios **no se han commiteado ni pusheado**.

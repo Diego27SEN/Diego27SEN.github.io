@@ -244,12 +244,13 @@ ol {
 
 .p-hero__title {
   font-family: var(--font-display);
-  font-size: clamp(3rem, 9vw, 6.5rem);
+  font-size: clamp(1.9rem, 8.5vw, 6.5rem);
   font-weight: 800;
   line-height: 0.9;
   letter-spacing: -0.05em;
   text-transform: uppercase;
   margin-bottom: 22px;
+  overflow-wrap: break-word;
 }
 
 .p-hero__title em {
