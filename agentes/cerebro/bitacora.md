@@ -214,6 +214,7 @@ El prompt actualizado pide dejar atrás la portada «muy simple» y acercarla a 
 - El canvas se pausa cuando el hero sale de pantalla o la pestaña se oculta, y limita el `devicePixelRatio` a 2 para no gastar GPU.
 - El cursor nativo solo se oculta en el primer `pointermove`, cuando el cursor propio ya está posicionado.
 - La transición intercepta únicamente enlaces `html/proyectoN.html`; respeta clic con modificadores y navegación normal si el JS falla.
+- `pageshow` retira el barrido al volver con el botón atrás (también desde bfcache), para que la portada no quede tapada.
 
 ### Verificación (Chrome headless con `prefers-reduced-motion: no-preference`)
 - Boot visible a los 350 ms con barra al ~35 % y se oculta correctamente.

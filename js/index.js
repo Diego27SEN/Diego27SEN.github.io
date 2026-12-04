@@ -980,6 +980,11 @@
         window.location.href = href;
       }, 460);
     });
+
+    // Al volver con el botón atrás (incluso desde bfcache) no debe quedar tapado
+    window.addEventListener("pageshow", () => {
+      wipe.classList.remove("is-active");
+    });
   }
 
   /* ---------------------------------------------------------
