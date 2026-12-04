@@ -168,38 +168,35 @@
           </dl>
         </div>
 
-        <div class="hero__visual reveal" aria-hidden="true">
+        <div class="hero__visual reveal" role="group" aria-label="Visualización interactiva de un núcleo 3D">
           <canvas class="hero__canvas" id="heroCanvas"></canvas>
           <div class="orb"></div>
 
-          <div class="code-card" id="codeCard">
-            <div class="code-card__bar">
-              <span class="code-card__dots"><i></i><i></i><i></i></span>
-              <span class="code-card__file">player.cs</span>
+          <div class="scene-frame" aria-hidden="true">
+            <span class="scene-frame__corner scene-frame__corner--tl"></span>
+            <span class="scene-frame__corner scene-frame__corner--tr"></span>
+            <span class="scene-frame__corner scene-frame__corner--bl"></span>
+            <span class="scene-frame__corner scene-frame__corner--br"></span>
+            <div class="scene-frame__top">
+              <span><i></i> SIMULACIÓN ACTIVA</span>
+              <span>DB.SYS / 01</span>
             </div>
-            <pre class="code-card__code"><code><span class="c-key">class</span> <span class="c-type">Player</span> : <span class="c-type">MonoBehaviour</span>
-{
-    <span class="c-key">public</span> <span class="c-type">string</span> name = <span class="c-str">"Diego Benites"</span>;
-    <span class="c-key">public</span> <span class="c-type">string</span> role = <span class="c-str">"Game Developer"</span>;
-
-    <span class="c-key">public</span> <span class="c-type">string</span>[] stack = {
-        <span class="c-str">"Unity"</span>, <span class="c-str">"Unreal Engine 5"</span>,
-        <span class="c-str">"C#"</span>, <span class="c-str">"C++"</span>
-    };
-
-    <span class="c-key">public</span> <span class="c-type">bool</span> learning = <span class="c-key">true</span>;
-    <span class="c-key">public</span> <span class="c-type">bool</span> openToWork = <span class="c-key">true</span>;
-}</code></pre>
-            <div class="code-card__status">
-              <span class="code-card__pulse"></span>
-              compilando ideas…
+            <div class="scene-frame__readout scene-frame__readout--left">
+              <span>CORE / 3D</span><strong>UNITY <b>+</b> UE5</strong>
             </div>
+            <div class="scene-frame__readout scene-frame__readout--right">
+              <span>BUILD STATUS</span><strong><i></i> ONLINE</strong>
+            </div>
+            <div class="scene-frame__bottom"><span>DISEÑO · CÓDIGO · JUGABILIDAD</span><span>01 — 06</span></div>
           </div>
 
-          <span class="float-chip float-chip--1">Unity</span>
-          <span class="float-chip float-chip--2">Unreal Engine 5</span>
-          <span class="float-chip float-chip--3">C#</span>
-          <span class="float-chip float-chip--4">C++</span>
+          <a class="scene-project" href="html/proyecto1.html">
+            <span class="scene-project__thumb"><img src="image/MicrobeOps.png" alt="" /></span>
+            <span class="scene-project__copy"><small>PROYECTO DESTACADO · 01</small><strong>Microbe OPS</strong><span>Explorar proyecto <b>↗</b></span></span>
+            <span class="scene-project__arrow" aria-hidden="true">↗</span>
+          </a>
+          <span class="scene-coordinate scene-coordinate--one" aria-hidden="true">3D / INTERACTIVE</span>
+          <span class="scene-coordinate scene-coordinate--two" aria-hidden="true">X <b>127.04</b> · Y <b>048.22</b></span>
         </div>
       </div>
 
