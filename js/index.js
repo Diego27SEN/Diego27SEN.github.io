@@ -533,23 +533,29 @@
   }
 
   /* ---------------------------------------------------------
-     Mundo 3D explorables (proyección isométrica, sin librerías)
+     Mundo isométrico interactivo (Canvas 2D, sin librerías)
      --------------------------------------------------------- */
   function setupHeroCanvas() {
     const canvas = $("#heroCanvas");
-    const host = canvas && canvas.closest(".hero__visual");
+    const host = canvas && canvas.closest(".world-stage");
     if (!canvas || !host) return;
 
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
     const projects = [
-      { name: "Microbe OPS", img: "image/MicrobeOps.png", href: "html/proyecto1.html", x: -4, z: -3 },
-      { name: "Operación Éxodo", img: "image/OperacionExodo%20(1).png", href: "html/proyecto2.html", x: 0, z: -6 },
-      { name: "Naval Warfare", img: "image/NavalWarfare.png", href: "html/proyecto3.html", x: 4, z: -3 },
-      { name: "Fast Waiter", img: "image/FastWaiterAndHauntedRestaurant.png", href: "html/proyecto4.html", x: 5, z: 2 },
-      { name: "Innovación Proyecto", img: "image/InnovacionProyecto.png", href: "html/proyecto5.html", x: 1, z: 6 },
-      { name: "Downhill Chaos", img: "image/DownhillChaos.png", href: "html/proyecto6.html", x: -5, z: 2 }
+      { name: "Microbe OPS", img: "image/MicrobeOps.png", href: "html/proyecto1.html", x: -5, z: -14 },
+      { name: "Operación Éxodo", img: "image/OperacionExodo%20(1).png", href: "html/proyecto2.html", x: 0, z: -16 },
+      { name: "Naval Warfare", img: "image/NavalWarfare.png", href: "html/proyecto3.html", x: 5, z: -14 },
+      { name: "Fast Waiter", img: "image/FastWaiterAndHauntedRestaurant.png", href: "html/proyecto4.html", x: 6, z: -18 },
+      { name: "Innovación Proyecto", img: "image/InnovacionProyecto.png", href: "html/proyecto5.html", x: 0, z: -21 },
+      { name: "Downhill Chaos", img: "image/DownhillChaos.png", href: "html/proyecto6.html", x: -6, z: -19 }
+    ];
+    const landmarks = [
+      { name: "PERFIL", id: "sobre-mi", x: 0, z: -7 },
+      { name: "PROYECTOS", id: "proyectos", x: 0, z: -15 },
+      { name: "SKILLS", id: "habilidades", x: 0, z: -24 },
+      { name: "CONTACTO", id: "contacto", x: 0, z: -32 }
     ];
     const card = $("#sceneProject");
     const cardName = $("#sceneProjectName");
@@ -558,12 +564,16 @@
     const cardHint = $("#sceneProjectHint");
     const live = $("#sceneLive");
     const counter = $("#sceneCounter");
+    const worldSector = $("#worldSector");
+    const worldCoords = $("#worldCoords");
     const state = {
       w: 0, h: 0, dpr: 1, t: 0, x: 0, z: 0, vx: 0, vz: 0,
-      visible: false, raf: 0, last: 0, keys: new Set(), nearby: -1,
-      nodeScreens: [], lastAnnounced: -2, pointer: { x: 0, y: 0 }
+      routeZ: 0, routeTarget: 0, scrollProgress: 0,
+      visible: false, raf: 0, last: 0, keys: new Set(), nearby: -1, nearbyLandmark: -1,
+      nodeScreens: [], landmarkScreens: [], lastAnnounced: -2
     };
-    const controls = $$("[data-drive]", host);
+    const worldUI = $("#worldUI");
+    const controls = $$("[data-drive]", worldUI || document);
     const keyDirections = {
       w: [0, -1], ArrowUp: [0, -1], s: [0, 1], ArrowDown: [0, 1],
       a: [-1, 0], ArrowLeft: [-1, 0], d: [1, 0], ArrowRight: [1, 0]
@@ -572,8 +582,8 @@
     const resize = () => {
       const rect = host.getBoundingClientRect();
       state.dpr = Math.min(window.devicePixelRatio || 1, 2);
-      state.w = Math.max(1, rect.width);
-      state.h = Math.max(1, rect.height);
+      state.w = Math.max(1, window.innerWidth || rect.width);
+      state.h = Math.max(1, window.innerHeight || rect.height);
       canvas.width = Math.round(state.w * state.dpr);
       canvas.height = Math.round(state.h * state.dpr);
       ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
@@ -582,7 +592,7 @@
     const project = (x, z, height = 0) => {
       const unit = Math.min(state.w, state.h) * 0.105;
       const dx = x - state.x;
-      const dz = z - state.z;
+      const dz = z - (state.z + state.routeZ);
       return {
         x: state.w * 0.5 + (dx - dz) * unit * 0.72,
         y: state.h * 0.49 + (dx + dz) * unit * 0.32 - height * unit * 0.78,
@@ -601,14 +611,15 @@
     const drawFloor = () => {
       const step = 1.4;
       const startX = Math.floor(state.x / step) * step;
-      const startZ = Math.floor(state.z / step) * step;
+      const worldZ = state.z + state.routeZ;
+      const startZ = Math.floor(worldZ / step) * step;
       for (let sum = -18; sum <= 18; sum += 1) {
         for (let i = -14; i <= 14; i += 1) {
           const gx = startX + i * step;
           const gz = startZ + (sum - i) * step;
           const a = project(gx, gz), b = project(gx + step, gz);
           const c = project(gx + step, gz + step), d = project(gx, gz + step);
-          const distance = Math.hypot(gx - state.x, gz - state.z);
+          const distance = Math.hypot(gx - state.x, gz - worldZ);
           if (distance > 15) continue;
           const alpha = Math.max(0.025, 0.13 - distance * 0.007);
           polygon([a, b, c, d], (i + sum) % 2 ? `rgba(20, 50, 89, ${alpha * 0.3})` : null,
@@ -677,17 +688,18 @@
     };
 
     const drawVehicle = () => {
-      const p = project(state.x, state.z);
+      const worldZ = state.z + state.routeZ;
+      const p = project(state.x, worldZ);
       const unit = p.unit;
       const angle = Math.atan2(state.vx, -state.vz);
       const local = [[0, -0.65], [0.43, 0.42], [0, 0.22], [-0.43, 0.42]];
       const pts = local.map(([x, z]) => {
         const rx = x * Math.cos(angle) - z * Math.sin(angle);
         const rz = x * Math.sin(angle) + z * Math.cos(angle);
-        const q = project(state.x + rx, state.z + rz, 0.28);
+        const q = project(state.x + rx, worldZ + rz, 0.28);
         return { x: q.x, y: q.y };
       });
-      const engine = project(state.x, state.z + 0.35, 0.12);
+      const engine = project(state.x, worldZ + 0.35, 0.12);
       const glow = ctx.createRadialGradient(engine.x, engine.y, 1, engine.x, engine.y, 22);
       glow.addColorStop(0, "rgba(70, 231, 255, .48)");
       glow.addColorStop(1, "rgba(70, 231, 255, 0)");
@@ -702,9 +714,16 @@
       let nearest = -1;
       let nearestDistance = Infinity;
       projects.forEach((node, i) => {
-        const distance = Math.hypot(node.x - state.x, node.z - state.z);
+        const distance = Math.hypot(node.x - state.x, node.z - (state.z + state.routeZ));
         if (distance < nearestDistance) { nearest = i; nearestDistance = distance; }
       });
+      state.nearbyLandmark = landmarks.reduce((best, node, i) => {
+        const distance = Math.hypot(node.x - state.x, node.z - (state.z + state.routeZ));
+        if (distance > 1.5) return best;
+        if (best < 0) return i;
+        const bestDistance = Math.hypot(landmarks[best].x - state.x, landmarks[best].z - (state.z + state.routeZ));
+        return distance < bestDistance ? i : best;
+      }, -1);
       const next = nearestDistance <= 1.35 ? nearest : -1;
       if (next !== state.nearby) {
         state.nearby = next;
@@ -726,11 +745,37 @@
           cardImage.src = node.img;
           cardLabel.textContent = `NODO ${String(nearest + 1).padStart(2, "0")} · A ${nearestDistance.toFixed(1)} M`;
           cardHint.innerHTML = "Acércate para descubrirlo <b>↗</b>";
-          live.textContent = `Nodo más cercano: ${node.name}, a ${nearestDistance.toFixed(0)} metros.`;
+          live.textContent = state.nearbyLandmark >= 0
+            ? `Estás en el sector ${landmarks[state.nearbyLandmark].name}. Pulsa Enter para abrirlo.`
+            : `Nodo más cercano: ${node.name}, a ${nearestDistance.toFixed(0)} metros.`;
           state.lastAnnounced = -1;
         }
-        if (counter) counter.textContent = next >= 0 ? `${next + 1} / 6` : "0 / 6";
+        if (counter) counter.textContent = next >= 0
+          ? `NODO ${String(next + 1).padStart(2, "0")} / 06`
+          : `RECORRIDO ${String(Math.round(state.scrollProgress * 100)).padStart(2, "0")}%`;
       }
+    };
+
+    const drawLandmark = (node, index) => {
+      const p = project(node.x, node.z);
+      state.landmarkScreens[index] = { x: p.x, y: p.y, radius: 38 };
+      if (p.x < -150 || p.x > state.w + 150 || p.y < -180 || p.y > state.h + 180) return;
+      const active = index === state.nearbyLandmark;
+      const b = drawBuilding(node.x, node.z, 1.55, 1.25, 1.8 + (index % 2) * .35, active);
+      ctx.strokeStyle = active ? "rgba(110,255,196,.86)" : "rgba(91,183,255,.42)";
+      ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.ellipse(p.x, p.y, 32, 11, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = active ? "#a3ffcf" : "#8fbaff";
+      ctx.font = `600 ${Math.max(9, Math.min(12, state.w / 115))}px "JetBrains Mono", monospace`;
+      ctx.textAlign = "center";
+      ctx.fillText(`SECTOR 0${index + 2} · ${node.name}`, b.top.x, b.top.y - 14);
+      const beacon = project(node.x, node.z, 2.45);
+      ctx.strokeStyle = "rgba(88, 203, 255, .32)";
+      ctx.setLineDash([3, 5]);
+      ctx.beginPath(); ctx.moveTo(beacon.x, beacon.y); ctx.lineTo(p.x, p.y - 8); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = active ? "#a3ffcf" : "#5acfff";
+      ctx.beginPath(); ctx.arc(beacon.x, beacon.y, active ? 4 : 2.8, 0, Math.PI * 2); ctx.fill();
     };
 
     const draw = () => {
@@ -742,7 +787,9 @@
       halo.addColorStop(1, "rgba(2, 7, 16, 0)");
       ctx.fillStyle = halo; ctx.fillRect(0, 0, w, h);
       state.nodeScreens = [];
+      state.landmarkScreens = [];
       drawFloor();
+      landmarks.forEach(drawLandmark);
       projects.forEach((node, index) => drawNode(node, index, index === state.nearby));
       drawVehicle();
       // Tiny beacons make the route readable before reaching a project.
@@ -755,6 +802,10 @@
 
     const activateNearby = () => {
       if (state.nearby >= 0) window.location.href = projects[state.nearby].href;
+      else if (state.nearbyLandmark >= 0) {
+        const section = document.getElementById(landmarks[state.nearbyLandmark].id);
+        if (section) section.scrollIntoView({ behavior: REDUCED_MOTION ? "auto" : "smooth" });
+      }
     };
 
     const frame = (now) => {
@@ -762,6 +813,7 @@
       const dt = state.last ? Math.min(0.05, (now - state.last) / 1000) : 0.016;
       state.last = now;
       state.t += dt;
+      state.routeZ = REDUCED_MOTION ? state.routeTarget : state.routeZ + (state.routeTarget - state.routeZ) * Math.min(1, dt * 2.4);
       let dx = 0, dz = 0;
       state.keys.forEach((key) => {
         const direction = keyDirections[key];
@@ -775,6 +827,8 @@
       state.x += state.vx * dt;
       state.z += state.vz * dt;
       updateCard();
+      const formatCoordinate = (value) => `${value < 0 ? "−" : "+"}${Math.abs(value).toFixed(1).padStart(4, "0")}`;
+      if (worldCoords) worldCoords.textContent = `X ${formatCoordinate(state.x)} · Z ${formatCoordinate(state.z + state.routeZ)}`;
       draw();
       if (state.visible && !document.hidden && (!REDUCED_MOTION || state.keys.size > 0)) {
         state.raf = requestAnimationFrame(frame);
@@ -797,9 +851,9 @@
     const onKeyDown = (event) => {
       const target = event.target instanceof Element ? event.target : null;
       const active = document.activeElement;
-      if (!state.visible || (active !== document.body && !host.contains(active)) ||
+      if (!state.visible || (active !== document.body && !(worldUI && worldUI.contains(active))) ||
           (target && target.closest("a, button, input, textarea, select, [contenteditable='true']") && !target.closest("[data-drive]"))) return;
-      if (event.key === "Enter" && state.nearby >= 0) { event.preventDefault(); activateNearby(); return; }
+      if (event.key === "Enter" && (state.nearby >= 0 || state.nearbyLandmark >= 0)) { event.preventDefault(); activateNearby(); return; }
       const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
       if (!keyDirections[key] && key !== " ") return;
       if (key.startsWith("Arrow") || key === " ") event.preventDefault();
@@ -828,10 +882,19 @@
         const d = Math.hypot(point.x - x, point.y - y);
         if (d < Math.max(28, point.radius) && d < distance) { closest = i; distance = d; }
       });
+      let landmark = -1, landmarkDistance = Infinity;
+      state.landmarkScreens.forEach((point, i) => {
+        if (!point) return;
+        const d = Math.hypot(point.x - x, point.y - y);
+        if (d < Math.max(30, point.radius) && d < landmarkDistance) { landmark = i; landmarkDistance = d; }
+      });
       if (closest >= 0 && closest === state.nearby) activateNearby();
-      else if (closest >= 0) {
+      else if (landmark >= 0) {
+        const section = document.getElementById(landmarks[landmark].id);
+        if (section) section.scrollIntoView({ behavior: REDUCED_MOTION ? "auto" : "smooth" });
+      } else if (closest >= 0) {
         const node = projects[closest];
-        live.textContent = `${node.name} está a ${Math.hypot(node.x - state.x, node.z - state.z).toFixed(0)} metros. Conduce hasta el nodo para abrirlo.`;
+        live.textContent = `${node.name} está a ${Math.hypot(node.x - state.x, node.z - (state.z + state.routeZ)).toFixed(0)} metros. Conduce hasta el nodo para abrirlo.`;
       }
     });
 
@@ -858,7 +921,26 @@
       draw();
     });
 
+    const updateRoute = () => {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      state.scrollProgress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      state.routeTarget = -33 * state.scrollProgress;
+      if (worldSector) {
+        const line = window.scrollY + window.innerHeight * .42;
+        const sections = $("main").querySelectorAll("section[id]");
+        let active = sections[0];
+        sections.forEach((section) => { if (section.offsetTop <= line) active = section; });
+        const names = { inicio: "INICIO", "sobre-mi": "PERFIL", proyectos: "PROYECTOS", habilidades: "SKILLS", contacto: "CONTACTO" };
+        if (active) worldSector.textContent = `SECTOR 0${Math.max(1, Array.from(sections).indexOf(active) + 1)} / ${names[active.id] || "PORTAFOLIO"}`;
+        $$("[data-district]", worldUI).forEach((district) => district.classList.toggle("is-active", district.dataset.district === active?.id));
+      }
+      if (counter && state.nearby < 0) counter.textContent = `RECORRIDO ${String(Math.round(state.scrollProgress * 100)).padStart(2, "0")}%`;
+      start();
+    };
+    window.addEventListener("scroll", updateRoute, { passive: true });
+
     resize();
+    updateRoute();
     updateCard();
     draw();
     if (!("IntersectionObserver" in window)) { state.visible = true; start(); }
