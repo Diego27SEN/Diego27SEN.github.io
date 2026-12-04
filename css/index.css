@@ -2694,6 +2694,39 @@ body { height: 100svh; overflow: hidden; }
   #contenido::-webkit-scrollbar { width: 4px; }
 }
 
+/* Corrección de orientación: información a la izquierda, mapa despejado a la derecha */
+.world-stage { left: auto; right: 0; border-right: 0; border-left: 1px solid rgba(95,169,238,.34); box-shadow: -16px 0 60px rgba(0,0,0,.32); }
+.world-ui { left: auto; right: 0; }
+.nav { left: 0; right: var(--map-width); }
+#contenido { left: 0; right: var(--map-width); }
+.scroll-progress { left: 0; right: var(--map-width); }
+.world-hud--top { left: 22px; right: 22px; }
+.world-districts { left: auto; right: 16px; width: min(190px, calc(100% - 32px)); top: 50%; transform: translateY(-50%); }
+.world-districts button { grid-template-columns: 24px 1fr 14px; width: 100%; }
+.world-districts button:hover, .world-districts button.is-active { transform: translateX(-3px); }
+.world-ui .scene-project { left: auto; right: 16px; bottom: 18px; width: min(270px, calc(100% - 32px)); }
+.world-ui .scene-controls { left: 12px; right: auto; bottom: 18px; transform: scale(.76); transform-origin: left bottom; }
+
+@media (max-width: 860px) {
+  .nav { left: 0; right: var(--map-width); }
+  .nav .nav__links { left: 8px; right: 8px; }
+  .world-ui .scene-project { right: 10px; bottom: 12px; width: min(245px, calc(100% - 20px)); }
+  .world-ui .scene-controls { left: 4px; bottom: 16px; }
+  .world-districts { right: 10px; width: min(160px, calc(100% - 20px)); }
+}
+
+@media (max-width: 640px) {
+  .nav { left: 0; right: var(--map-width); }
+  #contenido > .hero, #contenido > .section { padding-inline: 16px; }
+  .world-hud--top { left: 7px; right: 7px; }
+  .world-hud--bottom { left: 4px; right: 4px; align-items: flex-start; font-size: 5.5px; }
+  .world-ui .scene-project { display: none; }
+  .world-ui .scene-controls { display: none !important; }
+  .world-districts { left: 6px; right: 6px; top: 114px; width: auto; transform: none; gap: 4px; }
+  .world-districts button { grid-template-columns: 16px 1fr; gap: 3px; padding: 7px 4px; font-size: 6px; letter-spacing: .02em; }
+  .world-districts b { display: none; }
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1024px) {
   .hud {
