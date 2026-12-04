@@ -533,7 +533,7 @@
   }
 
   /* ---------------------------------------------------------
-     Núcleo 3D interactivo (Canvas 2D, sin librerías)
+     Mundo 3D explorables (proyección isométrica, sin librerías)
      --------------------------------------------------------- */
   function setupHeroCanvas() {
     const canvas = $("#heroCanvas");
@@ -543,71 +543,30 @@
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const PHI = (1 + Math.sqrt(5)) / 2;
-    const normalize = (v) => {
-      const len = Math.hypot(v[0], v[1], v[2]) || 1;
-      return [v[0] / len, v[1] / len, v[2] / len];
-    };
-    const distance = (a, b) =>
-      Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
-
-    // Icosaedro unitario
-    const verts = [
-      [0, 1, PHI], [0, -1, PHI], [0, 1, -PHI], [0, -1, -PHI],
-      [1, PHI, 0], [-1, PHI, 0], [1, -PHI, 0], [-1, -PHI, 0],
-      [PHI, 0, 1], [-PHI, 0, 1], [PHI, 0, -1], [-PHI, 0, -1]
-    ].map(normalize);
-
-    const edges = [];
-    for (let i = 0; i < verts.length; i += 1) {
-      for (let j = i + 1; j < verts.length; j += 1) {
-        if (distance(verts[i], verts[j]) < 1.2) edges.push([i, j]);
-      }
-    }
-
-    // Partículas en una cáscara esférica
-    const particles = [];
-    for (let i = 0; i < 120; i += 1) {
-      const u = Math.random() * 2 - 1;
-      const theta = Math.random() * Math.PI * 2;
-      const radius = 1.55 + Math.random() * 1.05;
-      const s = Math.sqrt(1 - u * u);
-      particles.push({
-        p: [Math.cos(theta) * s * radius, u * radius, Math.sin(theta) * s * radius],
-        size: 0.6 + Math.random() * 1.3,
-        cyan: Math.random() < 0.35
-      });
-    }
-
-    // Anillos orbitales inclinados
-    const ringDefs = [
-      { r: 1.95, ax: 1.15, ay: 0 },
-      { r: 2.2, ax: -0.55, ay: 0.6 },
-      { r: 1.72, ax: 0.2, ay: 1.2 }
+    const projects = [
+      { name: "Microbe OPS", img: "image/MicrobeOps.png", href: "html/proyecto1.html", x: -4, z: -3 },
+      { name: "Operación Éxodo", img: "image/OperacionExodo%20(1).png", href: "html/proyecto2.html", x: 0, z: -6 },
+      { name: "Naval Warfare", img: "image/NavalWarfare.png", href: "html/proyecto3.html", x: 4, z: -3 },
+      { name: "Fast Waiter", img: "image/FastWaiterAndHauntedRestaurant.png", href: "html/proyecto4.html", x: 5, z: 2 },
+      { name: "Innovación Proyecto", img: "image/InnovacionProyecto.png", href: "html/proyecto5.html", x: 1, z: 6 },
+      { name: "Downhill Chaos", img: "image/DownhillChaos.png", href: "html/proyecto6.html", x: -5, z: 2 }
     ];
-    const rings = ringDefs.map((def) => {
-      const pts = [];
-      for (let i = 0; i < 96; i += 1) {
-        const a = (i / 96) * Math.PI * 2;
-        const x = Math.cos(a) * def.r;
-        const y = 0;
-        const z = Math.sin(a) * def.r;
-
-        const cx = Math.cos(def.ax);
-        const sx = Math.sin(def.ax);
-        const y1 = y * cx - z * sx;
-        const z1 = y * sx + z * cx;
-
-        const cy = Math.cos(def.ay);
-        const sy = Math.sin(def.ay);
-        pts.push([x * cy + z1 * sy, y1, -x * sy + z1 * cy]);
-      }
-      return pts;
-    });
-
+    const card = $("#sceneProject");
+    const cardName = $("#sceneProjectName");
+    const cardImage = $("#sceneProjectImage");
+    const cardLabel = $("#sceneProjectLabel");
+    const cardHint = $("#sceneProjectHint");
+    const live = $("#sceneLive");
+    const counter = $("#sceneCounter");
     const state = {
-      w: 0, h: 0, dpr: 1, t: 0, mx: 0, my: 0, tx: 0, ty: 0,
-      visible: true, raf: 0, last: 0
+      w: 0, h: 0, dpr: 1, t: 0, x: 0, z: 0, vx: 0, vz: 0,
+      visible: false, raf: 0, last: 0, keys: new Set(), nearby: -1,
+      nodeScreens: [], lastAnnounced: -2, pointer: { x: 0, y: 0 }
+    };
+    const controls = $$("[data-drive]", host);
+    const keyDirections = {
+      w: [0, -1], ArrowUp: [0, -1], s: [0, 1], ArrowDown: [0, 1],
+      a: [-1, 0], ArrowLeft: [-1, 0], d: [1, 0], ArrowRight: [1, 0]
     };
 
     const resize = () => {
@@ -620,117 +579,182 @@
       ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
     };
 
-    const rotate = (p, ax, ay) => {
-      const cy = Math.cos(ay);
-      const sy = Math.sin(ay);
-      const x = p[0] * cy - p[2] * sy;
-      const z = p[0] * sy + p[2] * cy;
-      const cx = Math.cos(ax);
-      const sx = Math.sin(ax);
-      return [x, p[1] * cx - z * sx, p[1] * sx + z * cx];
+    const project = (x, z, height = 0) => {
+      const unit = Math.min(state.w, state.h) * 0.105;
+      const dx = x - state.x;
+      const dz = z - state.z;
+      return {
+        x: state.w * 0.5 + (dx - dz) * unit * 0.72,
+        y: state.h * 0.49 + (dx + dz) * unit * 0.32 - height * unit * 0.78,
+        unit
+      };
+    };
+
+    const polygon = (points, fill, stroke, width = 1) => {
+      ctx.beginPath();
+      points.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
+      ctx.closePath();
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke) { ctx.lineWidth = width; ctx.strokeStyle = stroke; ctx.stroke(); }
+    };
+
+    const drawFloor = () => {
+      const step = 1.4;
+      const startX = Math.floor(state.x / step) * step;
+      const startZ = Math.floor(state.z / step) * step;
+      for (let sum = -18; sum <= 18; sum += 1) {
+        for (let i = -14; i <= 14; i += 1) {
+          const gx = startX + i * step;
+          const gz = startZ + (sum - i) * step;
+          const a = project(gx, gz), b = project(gx + step, gz);
+          const c = project(gx + step, gz + step), d = project(gx, gz + step);
+          const distance = Math.hypot(gx - state.x, gz - state.z);
+          if (distance > 15) continue;
+          const alpha = Math.max(0.025, 0.13 - distance * 0.007);
+          polygon([a, b, c, d], (i + sum) % 2 ? `rgba(20, 50, 89, ${alpha * 0.3})` : null,
+            `rgba(75, 145, 222, ${alpha})`, 0.7);
+        }
+      }
+      // Ruta luminosa que conduce entre las estaciones.
+      ctx.save();
+      ctx.setLineDash([4, 9]);
+      ctx.lineWidth = 1.4;
+      ctx.strokeStyle = "rgba(62, 202, 255, .28)";
+      ctx.beginPath();
+      projects.forEach((node, i) => {
+        const p = project(node.x, node.z);
+        if (i) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y);
+      });
+      ctx.closePath();
+      ctx.stroke();
+      ctx.restore();
+    };
+
+    const drawBuilding = (x, z, width, depth, height, active) => {
+      const a = project(x - width / 2, z - depth / 2);
+      const b = project(x + width / 2, z - depth / 2);
+      const c = project(x + width / 2, z + depth / 2);
+      const d = project(x - width / 2, z + depth / 2);
+      const lift = Math.min(state.w, state.h) * 0.105 * height * 0.78;
+      const at = { x: a.x, y: a.y - lift }, bt = { x: b.x, y: b.y - lift };
+      const ct = { x: c.x, y: c.y - lift }, dt = { x: d.x, y: d.y - lift };
+      const glow = active ? "98, 255, 193" : "73, 155, 255";
+      polygon([d, c, ct, dt], "rgba(8, 21, 40, .92)", `rgba(${glow}, .72)`);
+      polygon([b, c, ct, bt], "rgba(11, 31, 57, .94)", `rgba(${glow}, .48)`);
+      polygon([at, bt, ct, dt], "rgba(29, 72, 116, .68)", `rgba(${glow}, .8)`);
+      ctx.strokeStyle = `rgba(${glow}, .52)`;
+      ctx.lineWidth = 1;
+      for (let i = 1; i <= 3; i += 1) {
+        const t = i / 4;
+        ctx.beginPath();
+        ctx.moveTo(at.x + (dt.x - at.x) * t, at.y + (dt.y - at.y) * t);
+        ctx.lineTo(bt.x + (ct.x - bt.x) * t, bt.y + (ct.y - bt.y) * t);
+        ctx.stroke();
+      }
+      return { top: { x: (at.x + bt.x + ct.x + dt.x) / 4, y: (at.y + bt.y + ct.y + dt.y) / 4 } };
+    };
+
+    const drawNode = (node, index, active) => {
+      const p = project(node.x, node.z);
+      if (p.x < -110 || p.x > state.w + 110 || p.y < -130 || p.y > state.h + 130) return null;
+      const radius = Math.max(18, Math.min(state.w, state.h) * 0.045);
+      const pulse = 1 + Math.sin(state.t * 2.4 + index) * 0.08;
+      ctx.fillStyle = "rgba(0, 0, 0, .35)";
+      ctx.beginPath(); ctx.ellipse(p.x, p.y + 12, radius * 1.5, radius * .48, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = active ? "rgba(79, 244, 187, .15)" : "rgba(63, 151, 255, .13)";
+      ctx.beginPath(); ctx.ellipse(p.x, p.y, radius * 1.6 * pulse, radius * .56 * pulse, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = active ? "rgba(110, 255, 196, .9)" : "rgba(83, 184, 255, .62)";
+      ctx.lineWidth = active ? 2 : 1;
+      ctx.beginPath(); ctx.ellipse(p.x, p.y, radius * 1.35 * pulse, radius * .48 * pulse, 0, 0, Math.PI * 2); ctx.stroke();
+      const building = drawBuilding(node.x, node.z, 0.62, 0.62, active ? 1.05 : 0.72 + (index % 3) * 0.17, active);
+      const labelY = building.top.y - 12;
+      ctx.fillStyle = active ? "#a3ffcf" : "#94caff";
+      ctx.font = `600 ${Math.max(8, Math.min(10, state.w / 52))}px "JetBrains Mono", monospace`;
+      ctx.textAlign = "center";
+      ctx.fillText(`${String(index + 1).padStart(2, "0")} / ${node.name.toUpperCase()}`, building.top.x, labelY);
+      state.nodeScreens[index] = { x: p.x, y: p.y, radius: radius * 1.6 };
+      return p;
+    };
+
+    const drawVehicle = () => {
+      const p = project(state.x, state.z);
+      const unit = p.unit;
+      const angle = Math.atan2(state.vx, -state.vz);
+      const local = [[0, -0.65], [0.43, 0.42], [0, 0.22], [-0.43, 0.42]];
+      const pts = local.map(([x, z]) => {
+        const rx = x * Math.cos(angle) - z * Math.sin(angle);
+        const rz = x * Math.sin(angle) + z * Math.cos(angle);
+        const q = project(state.x + rx, state.z + rz, 0.28);
+        return { x: q.x, y: q.y };
+      });
+      const engine = project(state.x, state.z + 0.35, 0.12);
+      const glow = ctx.createRadialGradient(engine.x, engine.y, 1, engine.x, engine.y, 22);
+      glow.addColorStop(0, "rgba(70, 231, 255, .48)");
+      glow.addColorStop(1, "rgba(70, 231, 255, 0)");
+      ctx.fillStyle = glow; ctx.fillRect(engine.x - 22, engine.y - 22, 44, 44);
+      polygon(pts, "rgba(212, 244, 255, .96)", "#4eeaff", 1.5);
+      polygon([pts[0], pts[1], pts[2]], "rgba(59, 198, 255, .84)", null);
+      ctx.fillStyle = "#fff";
+      ctx.beginPath(); ctx.arc(p.x, p.y - unit * .12, 2.4, 0, Math.PI * 2); ctx.fill();
+    };
+
+    const updateCard = () => {
+      let nearest = -1;
+      let nearestDistance = Infinity;
+      projects.forEach((node, i) => {
+        const distance = Math.hypot(node.x - state.x, node.z - state.z);
+        if (distance < nearestDistance) { nearest = i; nearestDistance = distance; }
+      });
+      const next = nearestDistance <= 1.35 ? nearest : -1;
+      if (next !== state.nearby) {
+        state.nearby = next;
+        if (next >= 0) {
+          const node = projects[next];
+          card.href = node.href;
+          card.setAttribute("aria-label", `Abrir proyecto ${node.name}`);
+          cardName.textContent = node.name;
+          cardImage.src = node.img;
+          cardLabel.textContent = `NODO ${String(next + 1).padStart(2, "0")} · DESCUBIERTO`;
+          cardHint.innerHTML = "Pulsa <b>Enter</b> o abre la ficha ↗";
+          live.textContent = `Nodo ${next + 1} de 6: ${node.name}. Pulsa Enter para abrir su ficha.`;
+          state.lastAnnounced = next;
+        } else {
+          const node = projects[nearest];
+          card.href = "#proyectos";
+          card.setAttribute("aria-label", `Ver todos los proyectos. El nodo más cercano es ${node.name}`);
+          cardName.textContent = node.name;
+          cardImage.src = node.img;
+          cardLabel.textContent = `NODO ${String(nearest + 1).padStart(2, "0")} · A ${nearestDistance.toFixed(1)} M`;
+          cardHint.innerHTML = "Acércate para descubrirlo <b>↗</b>";
+          live.textContent = `Nodo más cercano: ${node.name}, a ${nearestDistance.toFixed(0)} metros.`;
+          state.lastAnnounced = -1;
+        }
+        if (counter) counter.textContent = next >= 0 ? `${next + 1} / 6` : "0 / 6";
+      }
     };
 
     const draw = () => {
       const { w, h } = state;
       ctx.clearRect(0, 0, w, h);
       if (!w || !h) return;
-
-      const cx = w / 2;
-      const cy = h / 2;
-      const R = Math.min(w, h) * 0.3;
-      const ay = state.t * 0.22 + state.mx * 0.6;
-      const ax = 0.32 + state.my * 0.42 + Math.sin(state.t * 0.18) * 0.08;
-
-      const halo = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 2.3);
-      halo.addColorStop(0, "rgba(91, 140, 255, 0.16)");
-      halo.addColorStop(0.5, "rgba(56, 189, 248, 0.05)");
-      halo.addColorStop(1, "rgba(0, 0, 0, 0)");
-      ctx.fillStyle = halo;
-      ctx.fillRect(0, 0, w, h);
-
-      const project = (p, scale = 1) => {
-        const q = rotate(p, ax, ay);
-        const persp = 1 / (1 - q[2] * 0.16);
-        return [cx + q[0] * R * scale * persp, cy + q[1] * R * scale * persp, q[2]];
-      };
-
-      // Anillos
-      ctx.lineWidth = 1;
-      rings.forEach((pts, idx) => {
-        ctx.beginPath();
-        pts.forEach((p, i) => {
-          const s = project(p, 1.02);
-          if (i) ctx.lineTo(s[0], s[1]);
-          else ctx.moveTo(s[0], s[1]);
-        });
-        ctx.closePath();
-        ctx.strokeStyle = idx === 1
-          ? "rgba(56, 189, 248, 0.16)"
-          : "rgba(91, 140, 255, 0.14)";
-        ctx.stroke();
+      const halo = ctx.createRadialGradient(w * .5, h * .48, 4, w * .5, h * .48, Math.max(w, h) * .65);
+      halo.addColorStop(0, "rgba(25, 81, 146, .24)");
+      halo.addColorStop(1, "rgba(2, 7, 16, 0)");
+      ctx.fillStyle = halo; ctx.fillRect(0, 0, w, h);
+      state.nodeScreens = [];
+      drawFloor();
+      projects.forEach((node, index) => drawNode(node, index, index === state.nearby));
+      drawVehicle();
+      // Tiny beacons make the route readable before reaching a project.
+      state.nodeScreens.forEach((p, index) => {
+        if (!p) return;
+        ctx.fillStyle = "rgba(98, 219, 255, .8)";
+        ctx.beginPath(); ctx.arc(p.x, p.y - 20, 1.5 + Math.sin(state.t * 3 + index) * .6, 0, Math.PI * 2); ctx.fill();
       });
+    };
 
-      // Partículas
-      const projected = particles.map((pt) => ({
-        s: project(pt.p),
-        size: pt.size,
-        cyan: pt.cyan
-      }));
-      projected.sort((a, b) => a.s[2] - b.s[2]);
-      projected.forEach(({ s, size, cyan }) => {
-        const depth = Math.max(0, Math.min(1, (s[2] + 2.6) / 5.2));
-        const alpha = 0.12 + depth * 0.62;
-        ctx.beginPath();
-        ctx.arc(s[0], s[1], size * (0.7 + depth * 0.8), 0, Math.PI * 2);
-        ctx.fillStyle = cyan
-          ? `rgba(56, 189, 248, ${alpha})`
-          : `rgba(150, 180, 255, ${alpha})`;
-        ctx.fill();
-      });
-
-      // Aristas del icosaedro
-      ctx.lineWidth = 1;
-      edges.forEach(([i, j]) => {
-        const a = project(verts[i]);
-        const b = project(verts[j]);
-        const depth = Math.max(0, Math.min(1, ((a[2] + b[2]) / 2 + 1.6) / 3.2));
-        ctx.strokeStyle = `rgba(91, 140, 255, ${0.1 + depth * 0.55})`;
-        ctx.beginPath();
-        ctx.moveTo(a[0], a[1]);
-        ctx.lineTo(b[0], b[1]);
-        ctx.stroke();
-      });
-
-      // Vértices
-      verts.forEach((p) => {
-        const s = project(p);
-        const depth = Math.max(0, Math.min(1, (s[2] + 1.6) / 3.2));
-        ctx.beginPath();
-        ctx.arc(s[0], s[1], 1.1 + depth * 1.7, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(190, 215, 255, ${0.2 + depth * 0.7})`;
-        ctx.fill();
-      });
-
-      // Núcleo pulsante
-      ctx.beginPath();
-      ctx.arc(cx, cy, R * (0.13 + Math.sin(state.t * 2.1) * 0.02), 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(91, 140, 255, 0.22)";
-      ctx.fill();
-
-      // Satélite en órbita
-      const oa = state.t * 0.9;
-      const op = project(
-        [Math.cos(oa) * 2.3, Math.sin(oa * 0.7) * 0.35, Math.sin(oa) * 2.3],
-        1.02
-      );
-      ctx.beginPath();
-      ctx.arc(op[0], op[1], 2.1, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(56, 189, 248, 0.9)";
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(op[0], op[1], 6, 0, Math.PI * 2);
-      ctx.strokeStyle = "rgba(56, 189, 248, 0.3)";
-      ctx.stroke();
+    const activateNearby = () => {
+      if (state.nearby >= 0) window.location.href = projects[state.nearby].href;
     };
 
     const frame = (now) => {
@@ -738,16 +762,27 @@
       const dt = state.last ? Math.min(0.05, (now - state.last) / 1000) : 0.016;
       state.last = now;
       state.t += dt;
-      state.mx += (state.tx - state.mx) * 0.06;
-      state.my += (state.ty - state.my) * 0.06;
+      let dx = 0, dz = 0;
+      state.keys.forEach((key) => {
+        const direction = keyDirections[key];
+        if (direction) { dx += direction[0]; dz += direction[1]; }
+      });
+      const length = Math.hypot(dx, dz) || 1;
+      const speed = state.keys.has(" ") ? 1.2 : 4.1;
+      state.vx += (dx / length * speed - state.vx) * Math.min(1, dt * 8);
+      state.vz += (dz / length * speed - state.vz) * Math.min(1, dt * 8);
+      if (!dx && !dz) { state.vx *= .82; state.vz *= .82; }
+      state.x += state.vx * dt;
+      state.z += state.vz * dt;
+      updateCard();
       draw();
-      if (state.visible && !document.hidden && !REDUCED_MOTION) {
+      if (state.visible && !document.hidden && (!REDUCED_MOTION || state.keys.size > 0)) {
         state.raf = requestAnimationFrame(frame);
       }
     };
 
     const start = () => {
-      if (!state.raf && !REDUCED_MOTION) {
+      if (!state.raf) {
         state.last = 0;
         state.raf = requestAnimationFrame(frame);
       }
@@ -759,19 +794,53 @@
       }
     };
 
-    const hero = $("#inicio") || host;
-    hero.addEventListener("pointermove", (event) => {
-      const rect = hero.getBoundingClientRect();
-      state.tx = (event.clientX - rect.left) / rect.width - 0.5;
-      state.ty = (event.clientY - rect.top) / rect.height - 0.5;
-    }, { passive: true });
+    const onKeyDown = (event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      const active = document.activeElement;
+      if (!state.visible || (active !== document.body && !host.contains(active)) ||
+          (target && target.closest("a, button, input, textarea, select, [contenteditable='true']") && !target.closest("[data-drive]"))) return;
+      if (event.key === "Enter" && state.nearby >= 0) { event.preventDefault(); activateNearby(); return; }
+      const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+      if (!keyDirections[key] && key !== " ") return;
+      if (key.startsWith("Arrow") || key === " ") event.preventDefault();
+      state.keys.add(key);
+      start();
+    };
+    const onKeyUp = (event) => state.keys.delete(event.key.length === 1 ? event.key.toLowerCase() : event.key);
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("keyup", onKeyUp);
+    window.addEventListener("blur", () => state.keys.clear());
+
+    controls.forEach((button) => {
+      const key = { forward: "w", back: "s", left: "a", right: "d" }[button.dataset.drive];
+      const press = (event) => { event.preventDefault(); state.keys.add(key); button.classList.add("is-pressed"); start(); };
+      const release = () => { state.keys.delete(key); button.classList.remove("is-pressed"); };
+      button.addEventListener("pointerdown", press);
+      ["pointerup", "pointercancel", "pointerleave"].forEach((name) => button.addEventListener(name, release));
+    });
+
+    canvas.addEventListener("click", (event) => {
+      const rect = canvas.getBoundingClientRect();
+      const x = event.clientX - rect.left, y = event.clientY - rect.top;
+      let closest = -1, distance = Infinity;
+      state.nodeScreens.forEach((point, i) => {
+        if (!point) return;
+        const d = Math.hypot(point.x - x, point.y - y);
+        if (d < Math.max(28, point.radius) && d < distance) { closest = i; distance = d; }
+      });
+      if (closest >= 0 && closest === state.nearby) activateNearby();
+      else if (closest >= 0) {
+        const node = projects[closest];
+        live.textContent = `${node.name} está a ${Math.hypot(node.x - state.x, node.z - state.z).toFixed(0)} metros. Conduce hasta el nodo para abrirlo.`;
+      }
+    });
 
     if ("IntersectionObserver" in window) {
       const io = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           state.visible = entry.isIntersecting;
           if (entry.isIntersecting) start();
-          else stop();
+          else { state.keys.clear(); stop(); }
         });
       }, { threshold: 0 });
       io.observe(host);
@@ -780,18 +849,19 @@
     }
 
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden) stop();
+      if (document.hidden) { state.keys.clear(); stop(); }
       else if (state.visible) start();
     });
 
     window.addEventListener("resize", () => {
       resize();
-      if (REDUCED_MOTION) draw();
+      draw();
     });
 
     resize();
-    if (REDUCED_MOTION) draw();
-    else start();
+    updateCard();
+    draw();
+    if (!("IntersectionObserver" in window)) { state.visible = true; start(); }
   }
 
   /* ---------------------------------------------------------

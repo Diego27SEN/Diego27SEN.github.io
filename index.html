@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/index.css?v=20261203b" />
+  <link rel="stylesheet" href="css/index.css?v=20261204c" />
 
   <script type="application/ld+json">
     {
@@ -168,8 +168,8 @@
           </dl>
         </div>
 
-        <div class="hero__visual reveal" role="group" aria-label="Visualización interactiva de un núcleo 3D">
-          <canvas class="hero__canvas" id="heroCanvas"></canvas>
+        <div class="hero__visual reveal" role="group" tabindex="0" aria-label="Mundo 3D interactivo. Usa WASD o las flechas para conducir y descubrir proyectos.">
+          <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
           <div class="orb"></div>
 
           <div class="scene-frame" aria-hidden="true">
@@ -178,8 +178,8 @@
             <span class="scene-frame__corner scene-frame__corner--bl"></span>
             <span class="scene-frame__corner scene-frame__corner--br"></span>
             <div class="scene-frame__top">
-              <span><i></i> SIMULACIÓN ACTIVA</span>
-              <span>DB.SYS / 01</span>
+              <span><i></i> MUNDO EXPLORABLE</span>
+              <span>DB.SYS / OPEN WORLD</span>
             </div>
             <div class="scene-frame__readout scene-frame__readout--left">
               <span>CORE / 3D</span><strong>UNITY <b>+</b> UE5</strong>
@@ -187,14 +187,20 @@
             <div class="scene-frame__readout scene-frame__readout--right">
               <span>BUILD STATUS</span><strong><i></i> ONLINE</strong>
             </div>
-            <div class="scene-frame__bottom"><span>DISEÑO · CÓDIGO · JUGABILIDAD</span><span>01 — 06</span></div>
+            <div class="scene-frame__bottom"><span>WASD / FLECHAS · ESPACIO PARA FRENAR</span><span id="sceneCounter">0 / 6</span></div>
           </div>
 
-          <a class="scene-project" href="html/proyecto1.html">
-            <span class="scene-project__thumb"><img src="image/MicrobeOps.png" alt="" /></span>
-            <span class="scene-project__copy"><small>PROYECTO DESTACADO · 01</small><strong>Microbe OPS</strong><span>Explorar proyecto <b>↗</b></span></span>
+          <a class="scene-project" id="sceneProject" href="html/proyecto1.html">
+            <span class="scene-project__thumb"><img id="sceneProjectImage" src="image/MicrobeOps.png" alt="" /></span>
+            <span class="scene-project__copy"><small id="sceneProjectLabel">ACÉRCATE A UN NODO</small><strong id="sceneProjectName">Microbe OPS</strong><span id="sceneProjectHint">Conduce para explorar <b>↗</b></span></span>
             <span class="scene-project__arrow" aria-hidden="true">↗</span>
           </a>
+          <div class="scene-controls" aria-label="Controles táctiles del vehículo">
+            <button type="button" data-drive="left" aria-label="Girar a la izquierda">←</button>
+            <div><button type="button" data-drive="forward" aria-label="Avanzar">↑</button><button type="button" data-drive="back" aria-label="Retroceder">↓</button></div>
+            <button type="button" data-drive="right" aria-label="Girar a la derecha">→</button>
+          </div>
+          <p class="scene-live" id="sceneLive" aria-live="polite">Explora el mapa con WASD o las flechas.</p>
           <span class="scene-coordinate scene-coordinate--one" aria-hidden="true">3D / INTERACTIVE</span>
           <span class="scene-coordinate scene-coordinate--two" aria-hidden="true">X <b>127.04</b> · Y <b>048.22</b></span>
         </div>
@@ -455,6 +461,6 @@
     <p class="footer__fine">© <span id="year">2026</span> Diego Benites · Todos los derechos reservados.</p>
   </footer>
 
-  <script src="js/index.js?v=20261203b" defer></script>
+  <script src="js/index.js?v=20261204c" defer></script>
 </body>
 </html>

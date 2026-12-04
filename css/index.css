@@ -1833,7 +1833,7 @@ button {
 /* ---------- Escena inmersiva del portafolio ---------- */
 .hero__visual {
   isolation: isolate;
-  min-height: clamp(470px, 43vw, 590px);
+  min-height: clamp(540px, 48vw, 660px);
   overflow: visible;
   border: 1px solid rgba(89, 149, 255, 0.2);
   border-radius: 28px;
@@ -1865,6 +1865,8 @@ button {
 .hero__canvas {
   z-index: 1;
   opacity: 1;
+  pointer-events: auto;
+  cursor: crosshair;
 }
 
 .scene-frame {
@@ -1977,6 +1979,11 @@ button {
 .scene-coordinate--two { top: 74px; }
 .scene-coordinate b { color: rgba(120, 185, 255, .9); font-weight: 400; }
 
+.scene-controls { display: none; }
+.scene-live { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.scene-project[aria-disabled="true"] { opacity: .88; }
+.scene-project:focus-visible { outline: 2px solid var(--signal); outline-offset: 4px; }
+
 .projects__grid { gap: 22px; }
 .card { border-color: rgba(133, 159, 201, .13); background: linear-gradient(155deg, #111827, #0a0e16 72%); }
 .card:hover { transform: translateY(-5px); border-color: rgba(89, 164, 255, .55); }
@@ -1985,11 +1992,11 @@ button {
 .card:hover .card__media img { transform: scale(1.035); filter: saturate(1.13); }
 
 @media (max-width: 1024px) {
-  .hero__visual { min-height: 490px; max-width: 620px; }
+  .hero__visual { min-height: 560px; max-width: 680px; }
 }
 
 @media (max-width: 640px) {
-  .hero__visual { min-height: 390px; border-radius: 20px; }
+  .hero__visual { min-height: 490px; border-radius: 20px; }
   .scene-frame { inset: 12px; }
   .scene-frame__readout { top: auto; bottom: 90px; font-size: 7px; }
   .scene-frame__readout strong { font-size: 8px; }
@@ -1998,6 +2005,33 @@ button {
   .scene-frame__top, .scene-frame__bottom { left: 18px; right: 18px; font-size: 7px; }
   .scene-coordinate { left: 24px; font-size: 7px; }
   .scene-project { right: 18px; bottom: 42px; width: min(280px, calc(100% - 36px)); }
+  .scene-project { bottom: 86px; }
+  .scene-frame__readout { bottom: 145px; }
+  .scene-controls {
+    position: absolute;
+    z-index: 5;
+    left: 20px;
+    bottom: 38px;
+    display: flex;
+    align-items: flex-end;
+    gap: 7px;
+  }
+  .scene-controls > div { display: grid; gap: 7px; }
+  .scene-controls button {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(105, 184, 255, .42);
+    border-radius: 12px;
+    background: rgba(8, 18, 33, .88);
+    color: #d7f5ff;
+    font-size: 18px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .28);
+    touch-action: none;
+  }
+  .scene-controls button.is-pressed,
+  .scene-controls button:active { border-color: var(--signal); color: var(--signal); background: rgba(28, 68, 70, .9); }
 }
 
 @media (prefers-reduced-motion: reduce) {
