@@ -42,10 +42,15 @@ ficha técnica y lista de características. Las seis páginas comparten
 
 ## Efectos interactivos
 
+- Núcleo 3D en el hero (icosaedro, partículas y órbitas) dibujado con Canvas 2D y reactivo al puntero.
+- Pantalla de arranque tipo terminal, HUD con reloj/sección activa y cursor personalizado con etiqueta «VER».
+- Transición con retícula al abrir una ficha técnica.
 - Spotlight (brillo radial que sigue al cursor) en tarjetas de proyectos y habilidades.
 - Inclinación 3D sutil (tilt) al pasar el mouse sobre cada tarjeta.
-- Fondo con cuadrícula técnica sutil y barra de progreso de scroll.
+- Fondo con cuadrícula técnica sutil, scanlines y barra de progreso de scroll.
 - Texto rotativo en el subtítulo del hero.
+
+Todos los efectos se desactivan con `prefers-reduced-motion` y se simplifican en móvil.
 
 ## Desarrollo local
 

@@ -1,3 +1,2 @@
 
-
--En el apartado de proyectos falta ponerle la ficha tecnica a los 5 proyectos que estan ahi a execepcion del proyecto microbe ops, completa la ficha tecnica de los prpyectos que faltan porfavor.
+-EL potafolio ya esta casi termiando pero esta muy simple me gustrai hacer mejoras puedes revisar esta pagina y hacerlo algo asi https://bruno-simon.com/ por favor pero que se vea mas tecnologico

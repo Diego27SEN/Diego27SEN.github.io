@@ -42,13 +42,50 @@
   </script>
 </head>
 <body>
+  <!-- Arranque tipo terminal (se oculta solo; no bloquea sin JS) -->
+  <div class="boot" id="boot" aria-hidden="true">
+    <div class="boot__inner">
+      <div class="boot__brand">
+        <span class="nav__mark">DB</span>
+        <span>DIEGO BENITES · PORTFOLIO.OS</span>
+      </div>
+      <p class="boot__log" id="bootLog">init core…</p>
+      <div class="boot__bar"><span id="bootBar"></span></div>
+      <p class="boot__meta">
+        <span id="bootPct">0%</span>
+        <span>v2.6 · build 2026.12</span>
+      </p>
+    </div>
+  </div>
+
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <div class="bg-grid" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
   <div class="glow glow--a" aria-hidden="true"></div>
   <div class="glow glow--b" aria-hidden="true"></div>
+
+  <!-- HUD perimetral decorativo -->
+  <div class="hud hud--left" aria-hidden="true">
+    <span class="hud__tag"><i></i> SYS.ONLINE</span>
+    <span class="hud__line" id="hudCoords">X 000 · Y 000</span>
+  </div>
+  <div class="hud hud--right" aria-hidden="true">
+    <span class="hud__line" id="hudSection">SEC 00 / HERO</span>
+    <span class="hud__line" id="hudClock">00:00:00</span>
+  </div>
+
+  <!-- Retícula que sigue al cursor -->
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <span class="cursor__ring"></span>
+    <span class="cursor__dot"></span>
+    <span class="cursor__label">VER</span>
+  </div>
+
+  <!-- Barrido de transición al abrir una ficha -->
+  <div class="page-wipe" id="pageWipe" aria-hidden="true"></div>
 
   <!-- ================= NAV ================= -->
   <header class="nav" id="nav">
@@ -132,6 +169,7 @@
         </div>
 
         <div class="hero__visual reveal" aria-hidden="true">
+          <canvas class="hero__canvas" id="heroCanvas"></canvas>
           <div class="orb"></div>
 
           <div class="code-card" id="codeCard">

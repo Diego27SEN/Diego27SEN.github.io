@@ -187,3 +187,37 @@ El usuario reportó que seguía sin poder ver la ficha técnica. Las páginas ya
 
 ### Incidente de despliegue
 El primer push de esta iteración rompió el build de GitHub Pages: PowerShell escribió `bitacora.md` en ANSI y Jekyll falló con «invalid byte sequence in UTF-8». Se restauró el archivo desde el commit anterior y se reescribió en UTF-8 sin BOM con `.NET UTF8Encoding(False)`.
+
+---
+
+## 2026-12-03 (6ª iteración) — Capa inmersiva estilo bruno-simon
+
+El prompt actualizado pide dejar atrás la portada «muy simple» y acercarla a la experiencia de https://bruno-simon.com/, pero con una estética más tecnológica. Se añadió una capa inmersiva completa sin frameworks ni librerías: todo sigue siendo HTML/CSS/JS puro.
+
+### Portada (`index.html`)
+- **Pantalla de arranque** tipo terminal (`#boot`): marca, log que cambia, barra de progreso y porcentaje. Se oculta sola a los ~1,2 s; además tiene una red de seguridad CSS a los 4,5 s por si el JS falla, así nunca tapa la portada.
+- **HUD perimetral**: estado `SYS.ONLINE`, coordenadas del puntero, reloj en vivo y sección activa (`SEC 03 / PROJECTS`).
+- **Retícula de cursor** (`#cursor`) con anillo, punto y etiqueta «VER» sobre las tarjetas.
+- **Núcleo 3D** (`#heroCanvas`): icosaedro con aristas, vértices, partículas, anillos orbitales y un satélite; reacciona al puntero. Se dibuja con Canvas 2D y matemática propia (sin WebGL ni dependencias).
+- **Barrido de transición** (`#pageWipe`) al abrir una ficha: cubre la pantalla con una retícula y el texto `LOADING PROJECT`, luego navega.
+- Capa de **scanlines** CRT sutil sobre todo el sitio.
+
+### Estilos (`css/index.css`)
+- Boot, HUD, cursor, canvas, scanlines, esquinas técnicas en las tarjetas y barrido de escaneo sobre las miniaturas.
+- Botones `.btn` y `.nav__cta` con atracción magnética; glows con parallax suave.
+- En móvil se simplifica: HUD y cursor ocultos, chips flotantes secundarios ocultos y la ficha de código baja a 10 px para no saturar.
+- Los campos de texto conservan el cursor nativo aunque el cursor personalizado esté activo.
+- Todo respeta `prefers-reduced-motion` (boot, canvas, cursor y transición se desactivan).
+
+### Lógica (`js/index.js`)
+- `setupBoot`, `setupHeroCanvas`, `setupHUD`, `setupCursor`, `setupMagnetic`, `setupParallax`, `setupPageTransition`.
+- El canvas se pausa cuando el hero sale de pantalla o la pestaña se oculta, y limita el `devicePixelRatio` a 2 para no gastar GPU.
+- El cursor nativo solo se oculta en el primer `pointermove`, cuando el cursor propio ya está posicionado.
+- La transición intercepta únicamente enlaces `html/proyectoN.html`; respeta clic con modificadores y navegación normal si el JS falla.
+
+### Verificación (Chrome headless con `prefers-reduced-motion: no-preference`)
+- Boot visible a los 350 ms con barra al ~35 % y se oculta correctamente.
+- Clic en la primera tarjeta: se ve el barrido y a los ~460 ms navega a `html/proyecto1.html` (título «Microbe OPS»).
+- Escritorio 1440×900: `scrollWidth === innerWidth` (1440), 6 tarjetas, canvas 517×500, 0 errores de consola.
+- Móvil 390×844: `scrollWidth === innerWidth` (390), HUD y cursor ocultos, canvas 700×840, 0 errores de consola.
+- `node --check js/index.js` sin errores; `bitacora.md` validado como UTF-8 estricto.
