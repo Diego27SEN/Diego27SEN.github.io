@@ -216,6 +216,9 @@ El prompt actualizado pide dejar atrás la portada «muy simple» y acercarla a 
 - La transición intercepta únicamente enlaces `html/proyectoN.html`; respeta clic con modificadores y navegación normal si el JS falla.
 - `pageshow` retira el barrido al volver con el botón atrás (también desde bfcache), para que la portada no quede tapada.
 
+### Caché de GitHub Pages
+- El usuario no veía los cambios aunque el deploy era correcto: GitHub Pages envía `Cache-Control: max-age=600` para HTML, CSS y JS. Se añadió versionado a los assets (`css/index.css?v=20261203b`, `js/index.js?v=20261203b`) para forzar su descarga; el HTML puede requerir una recarga forzada (Ctrl+F5) o esperar hasta 10 minutos.
+
 ### Verificación (Chrome headless con `prefers-reduced-motion: no-preference`)
 - Boot visible a los 350 ms con barra al ~35 % y se oculta correctamente.
 - Clic en la primera tarjeta: se ve el barrido y a los ~460 ms navega a `html/proyecto1.html` (título «Microbe OPS»).
