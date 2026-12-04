@@ -357,16 +357,17 @@
      --------------------------------------------------------- */
   function setupScrollProgress() {
     const bar = $("#scrollProgress");
-    if (!bar) return;
+    const content = $("#contenido");
+    if (!bar || !content) return;
 
     const update = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = max > 0 ? window.scrollY / max : 0;
-      bar.style.width = `${Math.min(100, Math.max(0, progress * 100))}%`;
+      const max = content.scrollHeight - content.clientHeight;
+      const progress = max > 0 ? content.scrollTop / max : 0;
+      bar.style.width = `${Math.max(0, content.clientWidth * Math.min(1, Math.max(0, progress)))}px`;
     };
 
     update();
-    window.addEventListener("scroll", update, { passive: true });
+    content.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
   }
 
@@ -411,12 +412,11 @@
 
     if (!nav || !toggle || !links) return;
 
-    const onScroll = () => {
-      nav.classList.toggle("is-scrolled", window.scrollY > 24);
-    };
+    const content = $("#contenido");
+    const onScroll = () => nav.classList.toggle("is-scrolled", Boolean(content && content.scrollTop > 24));
 
     onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
+    if (content) content.addEventListener("scroll", onScroll, { passive: true });
 
     const closeMenu = () => {
       toggle.setAttribute("aria-expanded", "false");
@@ -475,7 +475,7 @@
           active.classList.add("is-active");
         });
       },
-      { rootMargin: "-45% 0px -50% 0px", threshold: 0 }
+      { root: $("#contenido"), rootMargin: "-5% 0px -88% 0px", threshold: 0 }
     );
 
     sections.forEach((section) => observer.observe(section));
@@ -542,6 +542,10 @@
 
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
+    const content = $("#contenido");
+    const sections = content ? $$('section[id]', content) : [];
+    const districtButtons = $$("[data-section]", $("#worldUI"));
+    const routeStops = [0, -7, -15, -24, -32];
 
     const projects = [
       { name: "Microbe OPS", img: "image/MicrobeOps.png", href: "html/proyecto1.html", x: -5, z: -14 },
@@ -568,22 +572,19 @@
     const worldCoords = $("#worldCoords");
     const state = {
       w: 0, h: 0, dpr: 1, t: 0, x: 0, z: 0, vx: 0, vz: 0,
-      routeZ: 0, routeTarget: 0, scrollProgress: 0,
+      routeZ: 0, routeTarget: 0, scrollProgress: 0, activeSectionIndex: 0,
       visible: false, raf: 0, last: 0, keys: new Set(), nearby: -1, nearbyLandmark: -1,
-      nodeScreens: [], landmarkScreens: [], lastAnnounced: -2
+      nodeScreens: [], landmarkScreens: [], lastAnnounced: -2, wheelLocked: false, wheelDelta: 0
     };
     const worldUI = $("#worldUI");
     const controls = $$("[data-drive]", worldUI || document);
-    const keyDirections = {
-      w: [0, -1], ArrowUp: [0, -1], s: [0, 1], ArrowDown: [0, 1],
-      a: [-1, 0], ArrowLeft: [-1, 0], d: [1, 0], ArrowRight: [1, 0]
-    };
+    const keyDirections = { w: [0, -1], s: [0, 1], a: [-1, 0], d: [1, 0] };
 
     const resize = () => {
       const rect = host.getBoundingClientRect();
       state.dpr = Math.min(window.devicePixelRatio || 1, 2);
-      state.w = Math.max(1, window.innerWidth || rect.width);
-      state.h = Math.max(1, window.innerHeight || rect.height);
+      state.w = Math.max(1, rect.width || window.innerWidth);
+      state.h = Math.max(1, rect.height || window.innerHeight);
       canvas.width = Math.round(state.w * state.dpr);
       canvas.height = Math.round(state.h * state.dpr);
       ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
@@ -800,13 +801,67 @@
       });
     };
 
-    const activateNearby = () => {
-      if (state.nearby >= 0) window.location.href = projects[state.nearby].href;
-      else if (state.nearbyLandmark >= 0) {
-        const section = document.getElementById(landmarks[state.nearbyLandmark].id);
-        if (section) section.scrollIntoView({ behavior: REDUCED_MOTION ? "auto" : "smooth" });
-      }
+    const sectionTop = (section) => section.getBoundingClientRect().top - content.getBoundingClientRect().top + content.scrollTop;
+
+    const setSection = (index) => {
+      if (!content || !sections.length) return;
+      const next = Math.max(0, Math.min(sections.length - 1, index));
+      state.activeSectionIndex = next;
+      content.scrollTo({ top: sectionTop(sections[next]), behavior: REDUCED_MOTION ? "auto" : "smooth" });
     };
+
+    const setSectionById = (id) => {
+      const index = sections.findIndex((section) => section.id === id);
+      if (index >= 0) setSection(index);
+    };
+
+    const activateNearby = () => {
+      if (state.nearby >= 0) {
+        const project = projects[state.nearby];
+        setSectionById("proyectos");
+        window.setTimeout(() => { window.location.href = project.href; }, REDUCED_MOTION ? 0 : 360);
+      } else if (state.nearbyLandmark >= 0) setSectionById(landmarks[state.nearbyLandmark].id);
+    };
+
+    districtButtons.forEach((button) => button.addEventListener("click", () => setSectionById(button.dataset.section)));
+
+    let wheelTimer = 0;
+    const handleWheel = (event) => {
+      if (!content || event.ctrlKey || Math.abs(event.deltaY) < 1) return;
+      const direction = event.deltaY > 0 ? 1 : -1;
+      const target = event.target instanceof Element ? event.target : null;
+      const current = sections[state.activeSectionIndex];
+      const insideCurrent = Boolean(current && target && current.contains(target));
+      const canScrollCurrent = insideCurrent && current.scrollHeight > current.clientHeight + 3 &&
+        ((direction > 0 && current.scrollTop + current.clientHeight < current.scrollHeight - 3) ||
+         (direction < 0 && current.scrollTop > 3));
+      if (canScrollCurrent && !state.wheelLocked) return;
+
+      event.preventDefault();
+      if (state.wheelLocked) return;
+      state.wheelDelta += event.deltaY;
+      if (Math.abs(state.wheelDelta) < 24) return;
+      const step = state.wheelDelta > 0 ? 1 : -1;
+      state.wheelDelta = 0;
+      state.wheelLocked = true;
+      setSection(state.activeSectionIndex + step);
+      window.clearTimeout(wheelTimer);
+      wheelTimer = window.setTimeout(() => { state.wheelLocked = false; }, 760);
+    };
+    window.addEventListener("wheel", handleWheel, { passive: false });
+
+    document.addEventListener("keydown", (event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      if (target && target.closest("a, button, input, textarea, select, [contenteditable='true']")) return;
+      const stepKeys = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1 };
+      if (event.key === " " || stepKeys[event.key]) {
+        event.preventDefault();
+        if (state.wheelLocked || (event.repeat && !REDUCED_MOTION)) return;
+        state.wheelLocked = true;
+        setSection(state.activeSectionIndex + (event.key === " " ? 1 : stepKeys[event.key]));
+        window.setTimeout(() => { state.wheelLocked = false; }, 700);
+      }
+    });
 
     const frame = (now) => {
       state.raf = 0;
@@ -820,7 +875,7 @@
         if (direction) { dx += direction[0]; dz += direction[1]; }
       });
       const length = Math.hypot(dx, dz) || 1;
-      const speed = state.keys.has(" ") ? 1.2 : 4.1;
+      const speed = 4.1;
       state.vx += (dx / length * speed - state.vx) * Math.min(1, dt * 8);
       state.vz += (dz / length * speed - state.vz) * Math.min(1, dt * 8);
       if (!dx && !dz) { state.vx *= .82; state.vz *= .82; }
@@ -855,8 +910,7 @@
           (target && target.closest("a, button, input, textarea, select, [contenteditable='true']") && !target.closest("[data-drive]"))) return;
       if (event.key === "Enter" && (state.nearby >= 0 || state.nearbyLandmark >= 0)) { event.preventDefault(); activateNearby(); return; }
       const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
-      if (!keyDirections[key] && key !== " ") return;
-      if (key.startsWith("Arrow") || key === " ") event.preventDefault();
+      if (!keyDirections[key]) return;
       state.keys.add(key);
       start();
     };
@@ -890,11 +944,11 @@
       });
       if (closest >= 0 && closest === state.nearby) activateNearby();
       else if (landmark >= 0) {
-        const section = document.getElementById(landmarks[landmark].id);
-        if (section) section.scrollIntoView({ behavior: REDUCED_MOTION ? "auto" : "smooth" });
+        setSectionById(landmarks[landmark].id);
       } else if (closest >= 0) {
         const node = projects[closest];
-        live.textContent = `${node.name} está a ${Math.hypot(node.x - state.x, node.z - (state.z + state.routeZ)).toFixed(0)} metros. Conduce hasta el nodo para abrirlo.`;
+        live.textContent = `${node.name}. Abriendo el sector de proyectos.`;
+        setSectionById("proyectos");
       }
     });
 
@@ -922,28 +976,34 @@
     });
 
     const updateRoute = () => {
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      state.scrollProgress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-      state.routeTarget = -33 * state.scrollProgress;
-      if (worldSector) {
-        const line = window.scrollY + window.innerHeight * .42;
-        const sections = $("main").querySelectorAll("section[id]");
-        let active = sections[0];
-        sections.forEach((section) => { if (section.offsetTop <= line) active = section; });
-        const names = { inicio: "INICIO", "sobre-mi": "PERFIL", proyectos: "PROYECTOS", habilidades: "SKILLS", contacto: "CONTACTO" };
-        if (active) worldSector.textContent = `SECTOR 0${Math.max(1, Array.from(sections).indexOf(active) + 1)} / ${names[active.id] || "PORTAFOLIO"}`;
-        $$("[data-district]", worldUI).forEach((district) => district.classList.toggle("is-active", district.dataset.district === active?.id));
-      }
-      if (counter && state.nearby < 0) counter.textContent = `RECORRIDO ${String(Math.round(state.scrollProgress * 100)).padStart(2, "0")}%`;
+      if (!content || !sections.length) return;
+      const currentTop = content.scrollTop;
+      let closestIndex = 0;
+      let closestDistance = Infinity;
+      sections.forEach((section, index) => {
+        const distance = Math.abs(sectionTop(section) - currentTop);
+        if (distance < closestDistance) { closestDistance = distance; closestIndex = index; }
+      });
+      state.activeSectionIndex = closestIndex;
+      state.scrollProgress = sections.length > 1 ? closestIndex / (sections.length - 1) : 0;
+      state.routeTarget = routeStops[closestIndex] ?? -32 * state.scrollProgress;
+      const section = sections[closestIndex];
+      const names = { inicio: "INICIO", "sobre-mi": "PERFIL", proyectos: "PROYECTOS", habilidades: "SKILLS", contacto: "CONTACTO" };
+      if (worldSector && section) worldSector.textContent = `SECTOR 0${closestIndex + 1} / ${names[section.id] || "PORTAFOLIO"}`;
+      districtButtons.forEach((button) => button.classList.toggle("is-active", button.dataset.section === section?.id));
+      if (counter && state.nearby < 0) counter.textContent = `SECTOR 0${closestIndex + 1} / 0${sections.length}`;
+      const navLinks = $$("#navLinks a");
+      navLinks.forEach((link) => link.classList.toggle("is-active", link.getAttribute("href") === `#${section?.id}`));
       start();
     };
-    window.addEventListener("scroll", updateRoute, { passive: true });
+    content.addEventListener("scroll", updateRoute, { passive: true });
 
     resize();
     updateRoute();
     updateCard();
     draw();
-    if (!("IntersectionObserver" in window)) { state.visible = true; start(); }
+    state.visible = true;
+    start();
   }
 
   /* ---------------------------------------------------------
@@ -953,6 +1013,7 @@
     const coords = $("#hudCoords");
     const clock = $("#hudClock");
     const sectionEl = $("#hudSection");
+    const content = $("#contenido");
 
     const pad = (n) => String(n).padStart(2, "0");
 
@@ -981,10 +1042,10 @@
     const sections = $$("main section[id]");
 
     const update = () => {
-      const line = window.scrollY + window.innerHeight * 0.36;
+      const line = (content ? content.getBoundingClientRect().top : 0) + window.innerHeight * 0.36;
       let current = sections[0];
       sections.forEach((section) => {
-        if (section.offsetTop <= line) current = section;
+        if (section.getBoundingClientRect().top <= line) current = section;
       });
       if (!current) return;
       const index = sections.indexOf(current) + 1;
@@ -992,7 +1053,7 @@
     };
 
     update();
-    window.addEventListener("scroll", update, { passive: true });
+    if (content) content.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
   }
 

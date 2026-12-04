@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/index.css?v=20261204d" />
+  <link rel="stylesheet" href="css/index.css?v=20261204e" />
 
   <script type="application/ld+json">
     {
@@ -71,19 +71,23 @@
   <div class="world-stage" id="worldStage" aria-hidden="true">
     <canvas class="world-canvas" id="heroCanvas" aria-hidden="true"></canvas>
   </div>
-  <div class="world-ui" id="worldUI" role="group" tabindex="0" aria-label="Mundo interactivo de Diego Benites. Desplázate para viajar entre sectores o conduce con WASD y las flechas.">
+  <div class="world-ui" id="worldUI" role="group" tabindex="0" aria-label="Mapa interactivo. Elige una sección o proyecto para mostrar su información a la derecha.">
     <div class="world-hud world-hud--top" aria-hidden="true">
-      <span class="world-hud__status"><i></i> EXPLORATION MODE</span>
+      <span class="world-hud__status"><i></i> MAPA DE EXPLORACIÓN</span>
       <span id="worldSector">SECTOR 01 / INICIO</span>
-      <span class="world-hud__coords" id="worldCoords">X 000 · Z 000</span>
+      <span class="world-hud__coords" id="worldCoords">X +000 · Z +000</span>
     </div>
     <div class="world-crosshair" aria-hidden="true"><i></i><span></span></div>
-    <div class="world-districts" aria-hidden="true">
-      <span data-district="sobre-mi"><i>02</i> PERFIL</span><span data-district="proyectos"><i>03</i> PROYECTOS</span><span data-district="habilidades"><i>04</i> SKILLS</span><span data-district="contacto"><i>05</i> CONTACTO</span>
-    </div>
+    <nav class="world-districts" aria-label="Sectores del mapa">
+      <button type="button" data-section="inicio" data-district="inicio"><i>01</i><span>INICIO</span><b>⌖</b></button>
+      <button type="button" data-section="sobre-mi" data-district="sobre-mi"><i>02</i><span>PERFIL</span><b>⌖</b></button>
+      <button type="button" data-section="proyectos" data-district="proyectos"><i>03</i><span>PROYECTOS</span><b>⌖</b></button>
+      <button type="button" data-section="habilidades" data-district="habilidades"><i>04</i><span>SKILLS</span><b>⌖</b></button>
+      <button type="button" data-section="contacto" data-district="contacto"><i>05</i><span>CONTACTO</span><b>⌖</b></button>
+    </nav>
     <a class="scene-project" id="sceneProject" href="#proyectos" aria-label="Ver todos los proyectos">
       <span class="scene-project__thumb"><img id="sceneProjectImage" src="image/MicrobeOps.png" alt="" /></span>
-      <span class="scene-project__copy"><small id="sceneProjectLabel">NODO MÁS CERCANO</small><strong id="sceneProjectName">Microbe OPS</strong><span id="sceneProjectHint">Conduce hasta el nodo <b>↗</b></span></span>
+      <span class="scene-project__copy"><small id="sceneProjectLabel">PROYECTO MÁS CERCANO</small><strong id="sceneProjectName">Microbe OPS</strong><span id="sceneProjectHint">Selecciona un nodo <b>↗</b></span></span>
       <span class="scene-project__arrow" aria-hidden="true">↗</span>
     </a>
     <div class="scene-controls" aria-label="Controles táctiles del vehículo">
@@ -92,7 +96,7 @@
       <button type="button" data-drive="right" aria-label="Mover a la derecha">→</button>
     </div>
     <p class="scene-live" id="sceneLive" aria-live="polite">Desplázate para viajar entre sectores. También puedes conducir con WASD o las flechas.</p>
-    <div class="world-hud world-hud--bottom" aria-hidden="true"><span>WASD / ↑ ↓ ← → · CONDUCIR</span><span>ENTER · INTERACTUAR</span><span id="sceneCounter">EXPLORACIÓN 00%</span></div>
+    <div class="world-hud world-hud--bottom" aria-hidden="true"><span>MAPA · ELIGE UN SECTOR</span><span>WASD · EXPLORAR NODOS</span><span>RUEDA / ↑ ↓ · SIGUIENTE</span><span id="sceneCounter">SECTOR 01 / 05</span></div>
   </div>
 
   <!-- HUD perimetral decorativo -->
@@ -453,6 +457,6 @@
     <p class="footer__fine">© <span id="year">2026</span> Diego Benites · Todos los derechos reservados.</p>
   </footer>
 
-  <script src="js/index.js?v=20261204d" defer></script>
+  <script src="js/index.js?v=20261204e" defer></script>
 </body>
 </html>
